@@ -23,3 +23,19 @@ test('published ZIP extracts to a valid offline lesson', async () => {
   assert.equal(pack.lesson.questions.length, 3);
   assert.ok(file.byteLength < 20000);
 });
+
+test('every catalog ZIP matches its metadata and contains three answer explanations', async () => {
+  const index = JSON.parse(await readFile(new URL('../public/packs/index.json', import.meta.url), 'utf8'));
+  assert.ok(index.length >= 3);
+  for (const item of index) {
+    const file = await readFile(new URL('../public' + item.url, import.meta.url));
+    const bytes = file.buffer.slice(file.byteOffset, file.byteOffset + file.byteLength);
+    const pack = await unpackLesson(bytes);
+    assert.equal(pack.manifest.id, item.id);
+    assert.equal(pack.manifest.version, item.version);
+    assert.equal(pack.lesson.language, item.language);
+    assert.equal(file.byteLength, item.bytes);
+    assert.equal(pack.manifest.review.status, 'draft');
+    assert.ok(pack.lesson.questions.every(q => q.explanation.length > 0));
+  }
+});

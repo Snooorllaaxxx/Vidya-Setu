@@ -1,0 +1,59 @@
+{
+  "title": "The Water Cycle",
+  "language": "en",
+  "theory": [
+    {
+      "heading": "Evaporation",
+      "text": "The Sun warms water in ponds, rivers, and lakes. Some liquid water changes into water vapor and enters the air. This is evaporation."
+    },
+    {
+      "heading": "Condensation",
+      "text": "As moist air rises and cools, some water vapour changes into tiny liquid droplets. This is condensation. Many tiny droplets together can form a cloud."
+    }
+  ],
+  "cards": [
+    {
+      "front": "The Sun warms water in ponds, rivers, and lakes.",
+      "back": "Some liquid water changes into water vapour and enters the air."
+    },
+    {
+      "front": "As moist air rises and cools, some water vapour changes into tiny liquid droplets.",
+      "back": "Many tiny droplets together can form a cloud."
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Which of the following is an example of evaporation?",
+      "options": [
+        "The Sun warms water in ponds, rivers, and lakes.",
+        "Some liquid water changes into water vapour and enters the air.",
+        "As moist air rises and cools, some water vapour changes into tiny liquid droplets."
+      ],
+      "answer": 1,
+      "hint": "The Sun warms water in ponds, rivers, and lakes.",
+      "explanation": "This is an example of evaporation because it warms water in ponds, rivers, and lakes."
+    },
+    {
+      "prompt": "Which of the following is an example of condensation?",
+      "options": [
+        "The Sun warms water in ponds, rivers, and lakes.",
+        "Some liquid water changes into water vapour and enters the air.",
+        "As moist air rises and cools, some water vapour changes into tiny liquid droplets."
+      ],
+      "answer": 2,
+      "hint": "As moist air rises and cools, some water vapour changes into tiny liquid droplets.",
+      "explanation": "This is an example of condensation because it cools and changes into tiny liquid droplets."
+    },
+    {
+      "prompt": "Which of the following is an example of a cloud?",
+      "options": [
+        "The Sun warms water in ponds, rivers, and lakes.",
+        "Some liquid water changes into water vapour and enters the air.",
+        "As moist air rises and cools, some water vapour changes into tiny liquid droplets."
+      ],
+      "answer": 1,
+      "hint": "As moist air rises and cools, some water vapour changes into tiny liquid droplets.",
+      "explanation": "This is an example of a cloud because it forms when water vapour cools and condenses into tiny liquid droplets."
+    }
+  ]
+}

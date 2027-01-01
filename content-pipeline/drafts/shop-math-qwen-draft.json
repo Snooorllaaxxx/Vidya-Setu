@@ -1,0 +1,67 @@
+{
+  "title": "Money at the Village Shop",
+  "language": "en",
+  "theory": [
+    {
+      "heading": "Introduction",
+      "text": "In this lesson, we will learn how to calculate the total cost of different items and determine the change when paying more than the total cost."
+    },
+    {
+      "heading": "Calculating Total Cost",
+      "text": "To find the total cost of different items, we multiply the unit price by the number of items. For example, if one notebook costs 12 rupees and three notebooks cost 12 × 3 = 36 rupees."
+    },
+    {
+      "heading": "Calculating Change",
+      "text": "To find the total cost of different items, we add their costs. If a notebook costs 12 rupees and a pencil costs 5 rupees, together they cost 12 + 5 = 17 rupees. To determine the change, subtract the total cost from the amount paid. If the total is 17 rupees and a learner pays 20 rupees, the change is 20 − 17 = 3 rupees."
+    }
+  ],
+  "cards": [
+    {
+      "front": "The price of one item is its unit price.",
+      "back": "To find the cost of several identical items, multiply the unit price by the number of items."
+    },
+    {
+      "front": "To find the total cost of different items, add their costs.",
+      "back": "If a notebook costs 12 rupees and a pencil costs 5 rupees, together they cost 12 + 5 = 17 rupees."
+    },
+    {
+      "front": "To determine the change, subtract the total cost from the amount paid.",
+      "back": "If the total is 17 rupees and a learner pays 20 rupees, the change is 20 − 17 = 3 rupees."
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "What is the total cost of three notebooks?",
+      "options": [
+        "12",
+        "36",
+        "17"
+      ],
+      "answer": 1,
+      "hint": "To find the total cost of different items, multiply the unit price by the number of items.",
+      "explanation": "If one notebook costs 12 rupees and three notebooks cost 12 × 3 = 36 rupees."
+    },
+    {
+      "prompt": "What is the total cost of one notebook and one pencil?",
+      "options": [
+        "12",
+        "17",
+        "20"
+      ],
+      "answer": 1,
+      "hint": "To find the total cost of different items, add their costs.",
+      "explanation": "If one notebook costs 12 rupees and a pencil costs 5 rupees, together they cost 12 + 5 = 17 rupees."
+    },
+    {
+      "prompt": "What is the total cost of two notebooks and three pencils?",
+      "options": [
+        "12",
+        "17",
+        "20"
+      ],
+      "answer": 1,
+      "hint": "To find the total cost of different items, add their costs.",
+      "explanation": "If one notebook costs 12 rupees and a pencil costs 5 rupees, together they cost 12 + 5 = 17 rupees."
+    }
+  ]
+}

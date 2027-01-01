@@ -1,0 +1,19 @@
+{
+  "title": "Money at the Village Shop",
+  "language": "en",
+  "theory": [
+    { "heading": "Unit price", "text": "The price of one item is its unit price. To find the cost of identical items, multiply the unit price by the number of items. Three notebooks at 12 rupees each cost 12 × 3 = 36 rupees." },
+    { "heading": "Total cost", "text": "Add the costs of different items to find the total. A notebook at 12 rupees and a pencil at 5 rupees cost 12 + 5 = 17 rupees." },
+    { "heading": "Change", "text": "When you pay more than the total, subtract the total from the amount paid. If the total is 17 rupees and you pay 20 rupees, your change is 20 − 17 = 3 rupees." }
+  ],
+  "cards": [
+    { "front": "What is a unit price?", "back": "The price of one item." },
+    { "front": "How do you find the total for different items?", "back": "Add the costs of the items." },
+    { "front": "How do you calculate change?", "back": "Subtract the total cost from the amount paid." }
+  ],
+  "questions": [
+    { "prompt": "A notebook costs 12 rupees. What do three notebooks cost?", "options": ["24 rupees", "36 rupees", "17 rupees"], "answer": 1, "hint": "Multiply 12 by 3.", "explanation": "12 × 3 = 36 rupees." },
+    { "prompt": "A notebook costs 12 rupees and a pencil costs 5 rupees. What is the total?", "options": ["17 rupees", "7 rupees", "20 rupees"], "answer": 0, "hint": "Add 12 and 5.", "explanation": "12 + 5 = 17 rupees." },
+    { "prompt": "Two notebooks cost 12 rupees each and three pencils cost 5 rupees each. You pay 50 rupees. What is your change?", "options": ["11 rupees", "15 rupees", "39 rupees"], "answer": 0, "hint": "First find 2 × 12 and 3 × 5, then add them.", "explanation": "The total is 24 + 15 = 39 rupees. Change is 50 − 39 = 11 rupees." }
+  ]
+}

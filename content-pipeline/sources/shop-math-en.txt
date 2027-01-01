@@ -1,0 +1,7 @@
+Money at the village shop
+
+The price of one item is its unit price. To find the cost of several identical items, multiply the unit price by the number of items. If one notebook costs 12 rupees, three notebooks cost 12 × 3 = 36 rupees.
+
+To find the total cost of different items, add their costs. If a notebook costs 12 rupees and a pencil costs 5 rupees, together they cost 12 + 5 = 17 rupees.
+
+Change is the money returned after paying more than the total cost. Subtract the total cost from the amount paid. If the total is 17 rupees and a learner pays 20 rupees, the change is 20 − 17 = 3 rupees.

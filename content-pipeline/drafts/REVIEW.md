@@ -9,3 +9,12 @@ indices, false fraction equivalences and unusable revision cards.
 `fractions-edited.json` corrects these issues, adds worked explanations and
 keeps the source lesson's scope. It is a prototype draft and still needs
 independent teacher review before classroom publication.
+
+## Water cycle and shop mathematics
+
+The same local Qwen model generated the two `*-qwen-draft.json` files from
+their corresponding original source texts. The water-cycle draft omitted
+precipitation and collection and gave a wrong cloud answer. The shop draft
+omitted prices from questions and gave an incorrect answer for the final
+calculation. The edited files restore the missing concepts and provide
+worked, checked answers. Both packs remain drafts pending teacher review.

@@ -40,11 +40,12 @@ For another Supabase project, apply the migrations in filename order using the S
 
 ## Tests
 
-The Grade 5 English fractions prototype is available under Student App → Offline Packs.
-It downloads a 1 KB ZIP and extracts the lesson into IndexedDB. After the initial
+The Grade 5 English fractions, water cycle and village shop mathematics prototypes
+are available under Student App → Offline Packs. Each ZIP is about 1 KB and
+extracts the lesson into IndexedDB. After the initial
 online visit, the cached app and downloaded lesson can be used offline. Three-question
 practice updates local progress and queues an anonymous Supabase summary for sync.
-The pack is a draft awaiting independent teacher review.
+The packs are drafts awaiting independent teacher review.
 
 See [the content pipeline guide](content-pipeline/README.md) to fetch permitted
 sources, run a local model, review a draft and build additional packs.

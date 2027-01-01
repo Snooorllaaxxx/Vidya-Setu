@@ -1,0 +1,19 @@
+{
+  "title": "The Water Cycle",
+  "language": "en",
+  "theory": [
+    { "heading": "Evaporation", "text": "The Sun warms water in ponds, rivers and lakes. Some liquid water changes into water vapour and enters the air. Water also evaporates from wet soil." },
+    { "heading": "Condensation", "text": "When moist air cools, some water vapour changes into tiny liquid droplets. This is condensation. Many tiny droplets together can form a cloud." },
+    { "heading": "Precipitation and collection", "text": "When droplets or ice particles in clouds grow large enough, they can fall as precipitation. Rain is one kind. Water can collect in rivers and lakes, soak into the ground or flow towards the sea. The cycle continues." }
+  ],
+  "cards": [
+    { "front": "What is evaporation?", "back": "Liquid water changes into water vapour and enters the air." },
+    { "front": "What is condensation?", "back": "Water vapour cools and changes into liquid droplets." },
+    { "front": "What is precipitation?", "back": "Water falling from clouds, such as rain." }
+  ],
+  "questions": [
+    { "prompt": "A wet patch of soil dries in sunlight. What happens to some of the water?", "options": ["It evaporates into the air.", "It turns into soil.", "It becomes a cloud immediately."], "answer": 0, "hint": "Think about liquid water changing into vapour.", "explanation": "Some liquid water changes into water vapour and enters the air. This is evaporation." },
+    { "prompt": "Water vapour cools and forms tiny liquid droplets. What is this called?", "options": ["Precipitation", "Condensation", "Evaporation"], "answer": 1, "hint": "The vapour is changing back into liquid.", "explanation": "Condensation happens when water vapour changes into liquid droplets." },
+    { "prompt": "Which is an example of precipitation?", "options": ["A pond warming", "Vapour entering the air", "Rain falling from a cloud"], "answer": 2, "hint": "Look for water falling from a cloud.", "explanation": "Rain is precipitation because it falls from a cloud." }
+  ]
+}

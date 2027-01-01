@@ -27,6 +27,10 @@ using [llama.cpp](https://github.com/ggml-org/llama.cpp). The Q4_K_M model is
 about 491 MB. Obtain the runtime and model separately. They are not included
 in the website or repository.
 
+The current English prototypes cover fractions, the water cycle and village
+shop mathematics. Each has an original source, a preserved model draft and
+an edited lesson. See `drafts/REVIEW.md` for corrections and review status.
+
 ```powershell
 llama-server --model C:\models\qwen2.5-0.5b-instruct-q4_k_m.gguf --host 127.0.0.1 --port 8087 --ctx-size 4096
 ```

@@ -6,5 +6,21 @@
     "language": "en",
     "url": "/packs/grade-5-fractions-en-v1.zip",
     "bytes": 1046
+  },
+  {
+    "id": "grade-5-water-cycle-en",
+    "version": 1,
+    "title": "The Water Cycle",
+    "language": "en",
+    "url": "/packs/grade-5-water-cycle-en-v1.zip",
+    "bytes": 1082
+  },
+  {
+    "id": "grade-5-shop-math-en",
+    "version": 1,
+    "title": "Money at the Village Shop",
+    "language": "en",
+    "url": "/packs/grade-5-shop-math-en-v1.zip",
+    "bytes": 1007
   }
 ]

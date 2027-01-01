@@ -1,6 +1,6 @@
 # Learning pack workflow
 
-Content generation runs on demand in the Vercel build through AI Gateway.
+Content generation can run on demand in the Vercel build through AI Gateway.
 Students download only compressed lessons and need no model or continuous
 connection. The local workflow below remains available as an optional tool.
 
@@ -13,7 +13,14 @@ provider may retain prompts and responses. Use public or original content only.
 Availability and pricing can change. The build checks the live catalog and
 stops if the selected model is not listed as free.
 
-To request a draft, set the job to enabled with a new ID, source file and model,
+The first cloud trial returned HTTP 403 because the Vercel team requires a
+payment method to use free AI Gateway credits. Generation is paused until
+the team has access. The website continues serving its existing packs.
+Adding a payment method or changing billing requires the account owner's
+decision. The Vercel AI Gateway dashboard is at
+https://vercel.com/idt-vdsetu/~/ai-gateway?modal=add-credit-card.
+
+Once Gateway access is available, request a draft by setting the job to enabled with a new ID, source file and model,
 then deploy through the connected Vercel project. The build uses the project's
 Vercel OIDC token or an AI Gateway key configured in the build environment.
 It writes a draft to `public/cloud-drafts/<id>.json`. The draft is outside the

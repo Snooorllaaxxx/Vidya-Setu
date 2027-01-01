@@ -15,7 +15,7 @@ Vidya Setu is an offline-first rural K–12 learning prototype with structured c
 - Retryable anonymous practice-summary sync to Supabase
 - Weekly aggregate analytics, a copyable educator digest, a local roster and CSV export
 - Downloadable, compressed learning packs with local theory, revision cards and practice
-- An on-demand Vercel AI Gateway draft pipeline with source attribution and review notes
+- On-demand cloud Qwen drafting, learning priorities and mixed-topic review
 
 Profiles, names, proposals, nominations, teacher orders and the roster stay in browser storage. The nomination and hub screens are demonstrations and do not submit to government or contact teachers. Login IDs select local example sessions. Supabase receives anonymous practice summaries and supplies curriculum, course and venue reference data. Analytics combine connected devices and do not distinguish schools. Quiz text and some interface labels remain English. Read-aloud voice availability depends on the browser and device.
 

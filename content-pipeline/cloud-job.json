@@ -1,6 +1,29 @@
 {
-  "enabled": false,
-  "id": "water-cycle-cloud",
-  "source": "content-pipeline/sources/water-cycle-en.txt",
-  "model": "nvidia/nemotron-3.5-lightning-free"
+  "enabled": true,
+  "id": "catalog-batch-v1",
+  "catalogUrl": "https://vidya-setu-tawny.vercel.app/api/catalog",
+  "model": "onnx-community/Qwen2.5-0.5B-Instruct",
+  "revision": "22942cb7d7ba4cc81bb4673549ca4d4614469b5e",
+  "sources": {
+    "k12-fractions": "content-pipeline/sources/fractions-en.txt",
+    "k12-water-cycle": "content-pipeline/sources/water-cycle-en.txt",
+    "k12-shop-math": "content-pipeline/sources/shop-math-en.txt"
+  },
+  "references": {
+    "k12-fractions": {
+      "title": "OpenStax Prealgebra 2e, 4.1 Visualize Fractions",
+      "url": "https://openstax.org/books/prealgebra-2e/pages/4-1-visualize-fractions",
+      "license": "CC BY 4.0, OpenStax"
+    },
+    "k12-shop-math": {
+      "title": "OpenStax Prealgebra 2e, 9.2 Solve Money Applications",
+      "url": "https://openstax.org/books/prealgebra-2e/pages/9-2-solve-money-applications",
+      "license": "CC BY 4.0, OpenStax"
+    },
+    "k12-geometry-measure": {
+      "title": "OpenStax Prealgebra 2e, 9.4 Rectangles, Triangles and Trapezoids",
+      "url": "https://openstax.org/books/prealgebra-2e/pages/9-4-use-properties-of-rectangles-triangles-and-trapezoids",
+      "license": "CC BY 4.0, OpenStax"
+    }
+  }
 }

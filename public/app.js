@@ -1,5 +1,6 @@
 import { nextReview, isReviewDue, refreshWeek, accuracy, migrateLegacyProfiles } from './learning.js';
 import { mountPackLibrary } from './pack-library.js';
+import { recommendTopics } from './learning-design.js';
 import {
   courseProgress,
   rankCourse,
@@ -1708,6 +1709,7 @@ import {
     const prof = currentProfile();
     const active = getTopic(state.activeTopicId);
     const dueList = dueTopicsFor(prof);
+    const recommended = recommendTopics(prof, TOPICS.map(tp => tp.id)).slice(0, 3);
     const list = state.subjectFilter === 'all' ? TOPICS : TOPICS.filter(tp => tp.subjectKey === state.subjectFilter);
 
     return `
@@ -1768,6 +1770,13 @@ import {
         </article>
       </div>
 
+      <article class="card mb-2">
+        <h3>Suggested next practice</h3>
+        <p class="muted small">Based on reviews due, recent accuracy and topics not yet practised.</p>
+        <div class="flex-row">
+          ${recommended.map(item => `<button class="btn btn-sm" data-open-topic="${item.id}">${esc(loc(getTopic(item.id).title))} · ${item.reason}</button>`).join('')}
+        </div>
+      </article>
       <h2>Rural K–12 Topic Library</h2>
       <div class="filter-bar" role="group" aria-label="Filter by subject">
         ${[['all','All Subjects'],['math','Math (Dynamic)'],['science','Science & Health'],['english','English'],['digital','Digital Safety']].map(([k, lbl]) => `
@@ -2939,6 +2948,7 @@ import {
     if (state.view === 'student' && state.tab === 'packs') {
       mountPackLibrary(document.getElementById('downloadable-library'), {
         profileId: state.activeProfileId,
+        profile: currentProfile(),
         online: state.online,
         onComplete(topicId, score) {
           const prof = currentProfile();
@@ -2956,7 +2966,7 @@ import {
           prof.reviewDueAt[topicId] = review.dueAt;
           state.pendingSync.push({ id: crypto.randomUUID(), topic_id: topicId, correct: score, total: 3 });
           saveState();
-          void syncQueue();
+          queueMicrotask(() => void syncQueue());
         }
       });
     }

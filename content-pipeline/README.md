@@ -1,35 +1,27 @@
 # Learning pack workflow
 
-Content generation can run on demand in the Vercel build through AI Gateway.
-Students download only compressed lessons and need no model or continuous
-connection. The local workflow below remains available as an optional tool.
+Content generation runs on demand on the Vercel build machine. Students
+download only compressed lessons and need no model or continuous connection.
 
 ## Cloud generation
 
-The cloud job in `cloud-job.json` uses the free gateway model
-`nvidia/nemotron-3.5-lightning-free`. The exact local Qwen 0.5B model is not
-listed as a gateway chat model. The free model is a different model and its
-provider may retain prompts and responses. Use public or original content only.
-Availability and pricing can change. The build checks the live catalog and
-stops if the selected model is not listed as free.
+The build downloads the public project catalog, adds original lesson text
+and fetches the configured OpenStax reference excerpts. It runs the pinned
+quantized Qwen model using Transformers.js on the build machine. Reference
+attribution is recorded in the output. No Gateway key or local model is needed.
+The earlier Gateway trial returned 403 and is no longer used.
 
-The first cloud trial returned HTTP 403 because the Vercel team requires a
-payment method to use free AI Gateway credits. Generation is paused until
-the team has access. The website continues serving its existing packs.
-Adding a payment method or changing billing requires the account owner's
-decision. The Vercel AI Gateway dashboard is at
-https://vercel.com/idt-vdsetu/~/ai-gateway?modal=add-credit-card.
+Set `enabled` in `cloud-job.json` to request a batch. Use a new ID for a new
+batch. The build writes `public/cloud-drafts/<id>.json` with its status,
+source material, focus objectives and draft explanations. A failed batch
+leaves the existing student site available. Check the status before using
+the output. The model cache stays outside the website output.
 
-Once Gateway access is available, request a draft by setting the job to enabled with a new ID, source file and model,
-then deploy through the connected Vercel project. The build uses the project's
-Vercel OIDC token or an AI Gateway key configured in the build environment.
-It writes a draft to `public/cloud-drafts/<id>.json`. The draft is outside the
-student pack catalog. Commit the generated artifact after reviewing it so
-later builds skip the same job. Set `enabled` to false to pause generation.
-Use a new ID for each new draft.
-
-Review all generated facts and answers before building a student pack.
-No local model process is needed for this workflow.
+After a successful build, preserve the generated artifact in the repository
+to avoid repeating inference on later deployments. Set `enabled` to false
+to pause the job. Review every explanation and reference before creating
+student packs. See [learning design](LEARNING-DESIGN.md) for the prioritization
+and practice methods.
 
 ## 1. Select a source
 
@@ -48,35 +40,13 @@ This saves the extracted text and a `.source.json` attribution file. Inspect
 the text for navigation, missing equations and formatting before using it.
 For PDFs or scanned books, extract and check the relevant section first.
 
-## 2. Optional local generation
+## 2. Inspect the generated batch
 
-The prototype was generated with [Qwen2.5-0.5B-Instruct GGUF](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF)
-using [llama.cpp](https://github.com/ggml-org/llama.cpp). The Q4_K_M model is
-about 491 MB. Obtain the runtime and model separately. They are not included
-in the website or repository.
-
-The current English prototypes cover fractions, the water cycle and village
-shop mathematics. Each has an original source, a preserved model draft and
-an edited lesson. See `drafts/REVIEW.md` for corrections and review status.
-
-```powershell
-llama-server --model C:\models\qwen2.5-0.5b-instruct-q4_k_m.gguf --host 127.0.0.1 --port 8087 --ctx-size 4096
-```
-
-In a second terminal
-
-```powershell
-$env:LLM_BASE_URL = "http://127.0.0.1:8087/v1"
-$env:LLM_MODEL = "local-qwen"
-$env:LLM_JSON_SCHEMA = "1"
-node content-pipeline/generate.mjs content-pipeline/sources/fractions-en.txt draft.json
-```
-
-The generator also accepts an OpenAI-compatible endpoint through
-`LLM_BASE_URL`, `LLM_MODEL` and optionally `LLM_API_KEY`. Enable
-`LLM_JSON_SCHEMA` only when the endpoint supports that response format.
-The generated raw response is saved beside the draft. Invalid JSON or lesson
-structure stops the workflow.
+The English prototypes cover fractions, the water cycle and village shop
+mathematics. Each has an original source, a preserved model draft and an
+edited lesson. See `drafts/REVIEW.md` for corrections and review status.
+The cloud batch produces draft explanations for eligible catalog topics.
+It does not automatically publish them to the student library.
 
 ## 3. Review the content
 

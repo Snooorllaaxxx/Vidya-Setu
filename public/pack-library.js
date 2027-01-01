@@ -1,4 +1,5 @@
 import { unpackLesson } from './pack-format.js';
+import { recommendTopics } from './learning-design.js';
 
 const sessions = new Map();
 
@@ -9,6 +10,16 @@ function newSession(packId, count) {
     [order[i], order[j]] = [order[j], order[i]];
   }
   return { packId, order, step: 0, score: 0 };
+}
+
+export function mixedQuestions(packs) {
+  const groups = packs.map(({ pack }) => {
+    const { order } = newSession(pack.manifest.id, pack.lesson.questions.length);
+    return order.slice(0, 3).map(index => ({
+      topicId: pack.manifest.topicId, question: pack.lesson.questions[index]
+    }));
+  });
+  return Array.from({ length: 3 }, (_, i) => groups.map(group => group[i])).flat().filter(Boolean);
 }
 
 function database() {
@@ -48,7 +59,7 @@ function button(label, action, disabled = false) {
   return node;
 }
 
-export function mountPackLibrary(container, { profileId, online, onComplete }) {
+export function mountPackLibrary(container, { profileId, profile = {}, online, onComplete }) {
   let activeId = sessions.get(profileId)?.packId;
   let message = '';
   const catalog = fetch('/packs/index.json').then(response => response.ok ? response.json() : []).catch(() => []);
@@ -79,6 +90,41 @@ export function mountPackLibrary(container, { profileId, online, onComplete }) {
     catch { container.append(element('p', 'Device storage is unavailable. Check browser storage settings.')); return; }
     if (!container.isConnected) return;
     const selected = saved.find(item => item.id === activeId);
+    const mixed = sessions.get(profileId);
+    if (activeId === '__mixed' && mixed?.questions) {
+      const panel = element('article', '', 'card');
+      panel.append(button('Back to library', () => { activeId = null; sessions.delete(profileId); void draw(); }),
+        element('h3', 'Mixed review'));
+      if (mixed.done) {
+        panel.append(element('p', 'Review complete. Your topic scores have been saved.'));
+      } else {
+        const { topicId, question } = mixed.questions[mixed.step];
+        panel.append(element('h4', 'Question ' + (mixed.step + 1) + ' of ' + mixed.questions.length),
+          element('p', question.prompt), button('Show hint', () => { mixed.hint = true; void draw(); }));
+        if (mixed.hint) panel.append(element('p', question.hint));
+        question.options.forEach((option, index) => panel.append(button(option, () => {
+          if (mixed.answer !== undefined) return;
+          mixed.answer = index;
+          if (index === question.answer) mixed.scores[topicId] = (mixed.scores[topicId] || 0) + 1;
+          void draw();
+        }, mixed.answer !== undefined)));
+        if (mixed.answer !== undefined) {
+          panel.append(element('p', (mixed.answer === question.answer ? 'Correct. ' : 'Not quite. ') + question.explanation),
+            button('Continue', () => {
+              mixed.step++;
+              mixed.answer = undefined;
+              mixed.hint = false;
+              if (mixed.step === mixed.questions.length) {
+                mixed.done = true;
+                for (const id of new Set(mixed.questions.map(q => q.topicId))) onComplete(id, mixed.scores[id] || 0);
+              }
+              void draw();
+            }));
+        }
+      }
+      container.append(panel);
+      return;
+    }
     if (selected) {
       const { manifest, lesson } = selected.pack;
       const session = sessions.get(profileId);
@@ -140,6 +186,20 @@ export function mountPackLibrary(container, { profileId, online, onComplete }) {
     const items = [...available, ...saved.filter(p => !available.some(item => item.id === p.id)).map(p => ({
       id: p.id, title: p.pack.lesson.title, version: p.pack.manifest.version
     }))];
+    const unique = [...new Map(saved.map(item => [item.pack.manifest.topicId, item])).values()];
+    const ranked = recommendTopics(profile, unique.map(item => item.pack.manifest.topicId));
+    const reviewPacks = ranked.slice(0, 3).map(entry => unique.find(item => item.pack.manifest.topicId === entry.id));
+    if (reviewPacks.length >= 2) {
+      const review = element('article', '', 'card');
+      review.append(element('h3', 'Mixed review'),
+        element('p', 'Practise three questions from each of up to three downloaded topics.', 'muted small'),
+        button('Start mixed review', () => {
+          activeId = '__mixed';
+          sessions.set(profileId, { packId: '__mixed', questions: mixedQuestions(reviewPacks), step: 0, scores: {} });
+          void draw();
+        }));
+      container.append(review);
+    }
     if (!items.length) container.append(element('p', 'No downloaded packs are available on this device.'));
     for (const item of items) {
       const installed = saved.find(p => p.id === item.id);

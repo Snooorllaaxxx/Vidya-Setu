@@ -30,7 +30,17 @@ test('API handlers return catalog, summaries and sync results', async () => {
   const calls = [];
   globalThis.fetch = async (url, options) => {
     calls.push({ url, options });
-    if (url.includes('catalog')) return Response.json([{ content: { id: 'k12-fractions' } }]);
+    if (url.includes('vidya_set_catalog?')) return Response.json([
+      { id: 'k12-fractions', position: 0, subject_id: 1, content: { title: { en: 'Fractions' }, hasGenerator: true } }
+    ]);
+    if (url.includes('vidya_set_subjects?')) return Response.json([{ id: 1, subject_key: 'math', title: { en: 'Math' } }]);
+    if (url.includes('vidya_set_concept_cards?')) return Response.json([
+      { topic_id: 'k12-fractions', key_rule: { en: 'Rule' }, summary: { en: 'Summary' }, svg: '<svg/>', board_activity: 'Activity' }
+    ]);
+    if (url.includes('vidya_set_glossary_terms?')) return Response.json([
+      { topic_id: 'k12-fractions', position: 1, content: { term: 'Numerator' } }
+    ]);
+    if (url.includes('vidya_set_questions?')) return Response.json([]);
     if (options.method === 'POST') return new Response(null, { status: 201 });
     return Response.json([{ topic_id: 'k12-fractions', correct: 2, total: 3 }]);
   };
@@ -39,6 +49,8 @@ test('API handlers return catalog, summaries and sync results', async () => {
     await catalog({ method: 'GET' }, res);
     assert.equal(res.status, 200);
     assert.equal(res.body.topics[0].id, 'k12-fractions');
+    assert.equal(res.body.topics[0].subjectKey, 'math');
+    assert.equal(res.body.topics[0].glossary[0].term, 'Numerator');
     res = response();
     await attempts({ method: 'POST', body: { id: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', topic_id: 'k12-fractions', correct: 2, total: 3 } }, res);
     assert.equal(res.body.synced, true);

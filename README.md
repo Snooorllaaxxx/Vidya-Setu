@@ -27,7 +27,9 @@ The app can open without database configuration using bundled content. Sync rema
 
 ## Database
 
-Versioned SQL is in `supabase/migrations`. The first migration creates the topic catalog and anonymous practice-event tables. The second seeds the five topic documents. Both were applied to the connected VidyaSetu project during setup.
+Versioned SQL is in `supabase/migrations`. The first migration creates the topic catalog and anonymous practice-event tables. The second seeds five topics. The third normalizes subjects, concept cards, glossary terms and fixed quiz questions into related tables. All three were applied to the connected VidyaSetu project.
+
+The new tables use PostgreSQL identity sequences for their primary keys. Topics reference subjects, and cards, glossary terms and questions reference topics. The catalog endpoint assembles its response from these records. Edit the related records to change card text, glossary entries or fixed questions. Topic metadata remains in `vidya_set_catalog`. Math questions are generated in the browser.
 
 For another Supabase project, apply the migrations in filename order using the Supabase migration workflow. Keep the application environment values outside the repository. The catalog contains the complete card and question content. Randomized math generators run locally.
 
@@ -43,6 +45,6 @@ Import this repository as a Vercel project. The included `vercel.json` serves `p
 
 - `public/` contains the interface, learning logic and offline shell.
 - `api/` contains the catalog, practice-sync and weekly-summary endpoints.
-- `lib/` contains the database request helper.
+- `lib/` contains the database request helper and relational catalog assembly.
 - `supabase/migrations/` contains schema and curriculum changes.
 - `tests/` contains the Node.js test suite.

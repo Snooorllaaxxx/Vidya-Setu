@@ -1,11 +1,10 @@
-import { database, json } from '../lib/supabase.js';
+import { json } from '../lib/supabase.js';
+import { readCatalog } from '../lib/catalog.js';
 
 export default async function handler(req, res) {
   if (req.method !== 'GET') return json(res, 405, { error: 'Method not allowed' });
   try {
-    const response = await database('vidya_set_catalog?select=content&order=position.asc');
-    const rows = await response.json();
-    return json(res, 200, { topics: rows.map(row => row.content) });
+    return json(res, 200, { topics: await readCatalog() });
   } catch {
     return json(res, 503, { error: 'Catalog unavailable' });
   }

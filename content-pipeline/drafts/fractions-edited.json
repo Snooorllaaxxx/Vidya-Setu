@@ -1,0 +1,50 @@
+{
+  "title": "Fractions and Equal Sharing",
+  "language": "en",
+  "theory": [
+    {
+      "heading": "Fractions",
+      "text": "Fractions describe equal parts of a whole. If a flatbread is divided into four equal pieces, one piece is one fourth (1/4). The denominator is the number of equal parts in the whole. The numerator counts the parts."
+    },
+    {
+      "heading": "Equivalent Fractions",
+      "text": "Equivalent fractions name the same amount. Multiplying both the numerator and denominator by the same nonzero number keeps the value unchanged. For example, 1/2 = 2/4."
+    },
+    {
+      "heading": "Adding Fractions",
+      "text": "To add fractions with the same denominator, add the numerators and keep the denominator. For example, 1/5 + 2/5 = 3/5."
+    },
+    {
+      "heading": "Different Denominators",
+      "text": "First write equivalent fractions with a common denominator. For example, 1/2 + 1/4 = 2/4 + 1/4 = 3/4."
+    }
+  ],
+  "cards": [
+    { "front": "What does the denominator tell us?", "back": "How many equal parts make the whole." },
+    { "front": "What is equivalent to 1/2?", "back": "2/4, because multiplying the numerator and denominator by 2 gives 2/4." },
+    { "front": "How do you add 1/5 and 2/5?", "back": "Add 1 and 2, then keep the denominator 5. The answer is 3/5." }
+  ],
+  "questions": [
+    {
+      "prompt": "Which fraction is equivalent to 1/4?",
+      "options": ["1/2", "2/8", "3/5"],
+      "answer": 1,
+      "hint": "Multiply the numerator and denominator by 2.",
+      "explanation": "1 × 2 = 2 and 4 × 2 = 8, so 1/4 = 2/8."
+    },
+    {
+      "prompt": "What is 1/5 + 2/5?",
+      "options": ["3/5", "3/10", "2/5"],
+      "answer": 0,
+      "hint": "The denominators already match.",
+      "explanation": "Add the numerators 1 + 2 = 3 and keep the denominator 5. The answer is 3/5."
+    },
+    {
+      "prompt": "What is 1/2 + 1/4?",
+      "options": ["2/6", "1/6", "3/4"],
+      "answer": 2,
+      "hint": "Write 1/2 as 2/4 first.",
+      "explanation": "1/2 = 2/4. Then 2/4 + 1/4 = 3/4."
+    }
+  ]
+}

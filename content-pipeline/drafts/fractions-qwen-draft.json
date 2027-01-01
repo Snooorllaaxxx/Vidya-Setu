@@ -1,0 +1,79 @@
+{
+  "title": "Fractions and Equal Sharing",
+  "language": "en",
+  "theory": [
+    {
+      "heading": "Fractions",
+      "text": "Fractions describe equal parts of a whole. If a flatbread is divided into four equal pieces, one piece is one fourth (1/4)."
+    },
+    {
+      "heading": "Equivalent Fractions",
+      "text": "Equivalent fractions name the same amount. Multiplying both the numerator and denominator by the same nonzero number keeps the value unchanged. For example, 1/2 = 2/4."
+    },
+    {
+      "heading": "Adding Fractions",
+      "text": "To add fractions with the same denominator, add the numerators and keep the denominator. For example, 1/5 + 2/5 = 3/5."
+    },
+    {
+      "heading": "Equivalent Fractions with Common Denominator",
+      "text": "When denominators differ, first write equivalent fractions with a common denominator. For example, 1/2 + 1/4 = 3/4."
+    }
+  ],
+  "cards": [
+    {
+      "front": "1/4",
+      "back": "2/4"
+    },
+    {
+      "front": "3/5",
+      "back": "3/4"
+    },
+    {
+      "front": "1/2",
+      "back": "2/4"
+    },
+    {
+      "front": "2/4",
+      "back": "2/4"
+    },
+    {
+      "front": "3/4",
+      "back": "3/4"
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Which fraction is equivalent to 1/4?",
+      "options": [
+        "1/2",
+        "2/4",
+        "3/5"
+      ],
+      "answer": 1,
+      "hint": "Multiplying both the numerator and denominator by the same nonzero number keeps the value unchanged.",
+      "explanation": "1/2 = 2/4"
+    },
+    {
+      "prompt": "Which fraction is equivalent to 2/4?",
+      "options": [
+        "1/2",
+        "2/4",
+        "3/4"
+      ],
+      "answer": 2,
+      "hint": "Multiplying both the numerator and denominator by the same nonzero number keeps the value unchanged.",
+      "explanation": "2/4 = 1/2"
+    },
+    {
+      "prompt": "Which fraction is equivalent to 3/4?",
+      "options": [
+        "1/2",
+        "2/4",
+        "3/5"
+      ],
+      "answer": 2,
+      "hint": "Multiplying both the numerator and denominator by the same nonzero number keeps the value unchanged.",
+      "explanation": "3/4 = 2/4"
+    }
+  ]
+}

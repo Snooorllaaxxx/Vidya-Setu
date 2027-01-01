@@ -1,0 +1,7 @@
+Fractions and equal sharing
+
+A fraction describes equal parts of a whole. If a flatbread is divided into four equal pieces, one piece is one fourth (1/4). The denominator tells how many equal parts make the whole. The numerator tells how many of those parts we count.
+
+Equivalent fractions name the same amount. Multiplying both the numerator and denominator by the same nonzero number keeps the value unchanged. For example, 1/2 = 2/4.
+
+To add fractions with the same denominator, add the numerators and keep the denominator. For example, 1/5 + 2/5 = 3/5. When denominators differ, first write equivalent fractions with a common denominator. For example, 1/2 + 1/4 = 2/4 + 1/4 = 3/4.

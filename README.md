@@ -14,6 +14,8 @@ Vidya Setu is an offline-first rural K–12 learning prototype with structured c
 - Downloadable local topic snapshots and an offline application shell
 - Retryable anonymous practice-summary sync to Supabase
 - Weekly aggregate analytics, a copyable educator digest, a local roster and CSV export
+- Downloadable, compressed learning packs with local theory, revision cards and practice
+- A local small-language-model draft pipeline with source attribution and review notes
 
 Profiles, names, proposals, nominations, teacher orders and the roster stay in browser storage. The nomination and hub screens are demonstrations and do not submit to government or contact teachers. Login IDs select local example sessions. Supabase receives anonymous practice summaries and supplies curriculum, course and venue reference data. Analytics combine connected devices and do not distinguish schools. Quiz text and some interface labels remain English. Read-aloud voice availability depends on the browser and device.
 
@@ -38,6 +40,15 @@ For another Supabase project, apply the migrations in filename order using the S
 
 ## Tests
 
+The Grade 5 English fractions prototype is available under Student App → Offline Packs.
+It downloads a 1 KB ZIP and extracts the lesson into IndexedDB. After the initial
+online visit, the cached app and downloaded lesson can be used offline. Three-question
+practice updates local progress and queues an anonymous Supabase summary for sync.
+The pack is a draft awaiting independent teacher review.
+
+See [the content pipeline guide](content-pipeline/README.md) to fetch permitted
+sources, run a local model, review a draft and build additional packs.
+
 Run `npm test` or `node --test tests/*.test.js`. The tests cover review dates, weekly resets, generated questions and API behavior using a mocked database. For an end-to-end check, complete a quiz, inspect the summary, and open the educator view. Toggle offline mode to check queued sync.
 
 ## Deploy on Vercel
@@ -51,3 +62,4 @@ Import this repository as a Vercel project. The included `vercel.json` serves `p
 - `lib/` contains the database request helper and relational catalog assembly.
 - `supabase/migrations/` contains schema and curriculum changes.
 - `tests/` contains the Node.js test suite.
+- `content-pipeline/` contains source import, generation, review and ZIP build tools.

@@ -1,4 +1,5 @@
 import { nextReview, isReviewDue, refreshWeek, accuracy, migrateLegacyProfiles } from './learning.js';
+import { mountPackLibrary } from './pack-library.js';
 import {
   courseProgress,
   rankCourse,
@@ -2203,6 +2204,7 @@ import {
         <span class="mono small">${state.pendingSync.map(p => `${p.correct ?? p.score}/${p.total}`).join(' · ')}</span>
       </div>` : ''}
 
+      <section id="downloadable-library" class="mb-2"></section>
       <div class="grid-2">
         ${TOPICS.map(tp => {
           const isDl = state.downloadedPacks.includes(tp.id);
@@ -2934,6 +2936,30 @@ import {
     else if (state.tab === 'packs') root.innerHTML = renderStudentPacks();
     else root.innerHTML = renderStudentStats();
 
+    if (state.view === 'student' && state.tab === 'packs') {
+      mountPackLibrary(document.getElementById('downloadable-library'), {
+        profileId: state.activeProfileId,
+        online: state.online,
+        onComplete(topicId, score) {
+          const prof = currentProfile();
+          prof.xp += score * 10;
+          prof.weeklyDone = Math.min(prof.weeklyGoal, prof.weeklyDone + 1);
+          prof.quizAttempts ||= {};
+          prof.quizAttempts[topicId] = (prof.quizAttempts[topicId] || 0) + 1;
+          const stats = prof.topicStats[topicId] || { right: 0, wrong: 0 };
+          stats.right += score;
+          stats.wrong += 3 - score;
+          prof.topicStats[topicId] = stats;
+          const review = nextReview(prof.reviewInterval[topicId] || 1, score);
+          prof.reviewInterval[topicId] = review.days;
+          prof.reviewDueAt ||= {};
+          prof.reviewDueAt[topicId] = review.dueAt;
+          state.pendingSync.push({ id: crypto.randomUUID(), topic_id: topicId, correct: score, total: 3 });
+          saveState();
+          void syncQueue();
+        }
+      });
+    }
     bindEvents();
   }
 

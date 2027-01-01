@@ -12,6 +12,9 @@ const files = new Map([
   ['/app.js', ['app.js', 'text/javascript']],
   ['/learning.js', ['learning.js', 'text/javascript']],
   ['/programs.js', ['programs.js', 'text/javascript']],
+  ['/pack-library.js', ['pack-library.js', 'text/javascript']],
+  ['/pack-format.js', ['pack-format.js', 'text/javascript']],
+  ['/packs/index.json', ['packs/index.json', 'application/json']],
   ['/sw.js', ['sw.js', 'text/javascript']],
   ['/styles.css', ['styles.css', 'text/css']]
 ]);
@@ -21,7 +24,8 @@ createServer(async (req, res) => {
   if (path === '/api/attempts') return attempts(req, res);
   if (path === '/api/summary') return summary(req, res);
   if (path === '/api/programs') return programs(req, res);
-  const file = files.get(path);
+  const file = files.get(path) || (/^\/packs\/[a-z0-9-]+-v[0-9]+\.zip$/.test(path)
+    ? [path.slice(1), 'application/zip'] : null);
   if (!file) { res.writeHead(404); return res.end('Not found'); }
   try {
     const data = await readFile(fileURLToPath(new URL(`./public/${file[0]}`, import.meta.url)));

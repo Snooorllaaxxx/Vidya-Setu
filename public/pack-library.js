@@ -116,7 +116,7 @@ export function mountPackLibrary(container, { profileId, profile = {}, online, o
               mixed.hint = false;
               if (mixed.step === mixed.questions.length) {
                 mixed.done = true;
-                for (const id of new Set(mixed.questions.map(q => q.topicId))) onComplete(id, mixed.scores[id] || 0);
+                for (const id of new Set(mixed.questions.map(q => q.topicId))) onComplete(id, mixed.scores[id] || 0, 'mixed');
               }
               void draw();
             }));

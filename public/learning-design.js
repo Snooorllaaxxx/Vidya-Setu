@@ -1,6 +1,21 @@
 // Curriculum priorities are editorial estimates. They are not measured learning gains.
 const goals = (items) => items.map(([id, label, weight, requires = []]) => ({ id, label, weight, requires }));
 export const objectives = {
+  'k12-plant-parts': goals([
+    ['roots', 'Describe how roots anchor plants and absorb water', 3],
+    ['stem', 'Explain how stems support plants and carry water', 2],
+    ['leaves', 'Describe the role of leaves and flowers', 1]
+  ]),
+  'k12-ratios': goals([
+    ['order', 'Compare quantities in the correct order', 3],
+    ['equivalent', 'Recognize equivalent ratios', 2, ['order']],
+    ['simplify', 'Simplify ratios using a common factor', 1, ['equivalent']]
+  ]),
+  'k12-percentages': goals([
+    ['hundred', 'Interpret percent as per hundred', 3],
+    ['calculate', 'Calculate a percentage of a quantity', 2, ['hundred']],
+    ['discount', 'Calculate a simple discount', 1, ['calculate']]
+  ]),
   'k12-fractions': goals([
     ['parts', 'Identify equal parts, numerator and denominator', 3],
     ['equivalent', 'Recognize equivalent fractions', 2, ['parts']],

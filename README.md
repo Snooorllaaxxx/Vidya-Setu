@@ -4,7 +4,7 @@ Vidya Setu is an offline-first rural K–12 learning prototype with structured c
 
 ## Features
 
-- Eight visual concept cards across mathematics, science, English and digital safety
+- Eleven visual concept topics across mathematics, science, English and digital safety
 - Three structured courses with weighted progress and local nomination demonstrations
 - Teaching-hub planning, audience filters, invitation drafts and local status tracking
 - Per-login task and quiz resume on the current device
@@ -16,8 +16,11 @@ Vidya Setu is an offline-first rural K–12 learning prototype with structured c
 - Weekly aggregate analytics, a copyable educator digest, a local roster and CSV export
 - Downloadable, compressed learning packs with local theory, revision cards and practice
 - On-demand cloud Qwen drafting, learning priorities and mixed-topic review
+- Draft English, Hindi and Kannada packs for eight topics, including Grades 4, 6 and 7
+- A local educator review desk with exportable decisions and a pilot checklist
+- Device-level school summaries and paired delayed-practice comparisons
 
-Profiles, names, proposals, nominations, teacher orders and the roster stay in browser storage. The nomination and hub screens are demonstrations and do not submit to government or contact teachers. Login IDs select local example sessions. Supabase receives anonymous practice summaries and supplies curriculum, course and venue reference data. Analytics combine connected devices and do not distinguish schools. Quiz text and some interface labels remain English. Read-aloud voice availability depends on the browser and device.
+Profiles, names, proposals, nominations, teacher orders and the roster stay in browser storage. The nomination and hub screens are demonstrations and do not submit to government or contact teachers. Login IDs select local example sessions. Supabase receives anonymous practice summaries and supplies curriculum, course and venue reference data. School reports use local profiles on the current device. Quiz text in the main catalog and some interface labels remain English. Downloadable packs include translated lessons and questions. Read-aloud voice availability depends on the browser and device.
 
 ## Run locally
 
@@ -34,9 +37,17 @@ The app can open without database configuration using bundled content. Sync rema
 
 Versioned SQL is in `supabase/migrations`. The first migration creates the topic catalog and anonymous practice-event tables. The second seeds five topics. The third normalizes subjects, concept cards, glossary terms and fixed quiz questions. The fourth adds three topics, courses, ordered course-topic links and a hub-venue directory. These migrations were applied to the connected VidyaSetu project.
 
-The curriculum tables use PostgreSQL identity sequences for their primary keys. Topics reference subjects, and cards, glossary terms and questions reference topics. The catalog endpoint assembles its response from these records. The program-directory endpoint reads course and venue reference data. Topic metadata remains in `vidya_set_catalog`. Math questions are generated in the browser.
+The fifth migration adds plant parts, ratios and percentages with cards, glossary terms and six fixed questions per topic. The curriculum tables use PostgreSQL identity sequences for their primary keys. Topics reference subjects, and cards, glossary terms and questions reference topics. The catalog endpoint assembles its response from these records. The program-directory endpoint reads course and venue reference data. Topic metadata remains in `vidya_set_catalog`. Some math questions are generated in the browser.
 
 For another Supabase project, apply the migrations in filename order using the Supabase migration workflow. Keep the application environment values outside the repository. The catalog contains the complete card and question content. Randomized math generators run locally.
+
+## Learning packs and educator tools
+
+Open Student App → Offline Packs to download a ZIP, study its extracted content offline and practise. The multilingual packs are original drafts, awaiting independent teacher review. A successful first online visit is required to cache the application shell.
+
+Open Educator → Content review desk to inspect a pack, record checks and export review decisions. Import the exported JSON on another device or record it in the repository with `node content-pipeline/record-reviews.mjs exported-reviews.json`. This ledger does not verify reviewer identity or automatically publish content. School reports and delayed-practice pairs use local history and are not a controlled measure of learning gains. See [the pilot guide](content-pipeline/PILOT-AND-PARTNERS.md) for a proposed field process.
+
+Regenerate the original multilingual packs with `node content-pipeline/build-multilingual.mjs` from the app directory. Python 3 is required for ZIP creation. Increase the pack version when changing published content. Cloud batch definitions are tracked in `content-pipeline/cloud-jobs.json`. A new enabled batch ID runs during the Vercel build and saves its draft artifact. Existing completed batches are reused. See the [pipeline guide](content-pipeline/README.md) for operational details.
 
 ## Tests
 

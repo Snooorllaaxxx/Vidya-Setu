@@ -1,6 +1,8 @@
 import { nextReview, isReviewDue, refreshWeek, accuracy, migrateLegacyProfiles } from './learning.js';
 import { mountPackLibrary } from './pack-library.js';
 import { recommendTopics } from './learning-design.js';
+import { recordAttempt } from './reporting.js';
+import { mountEducatorTools } from './educator-tools.js';
 import {
   courseProgress,
   rankCourse,
@@ -1507,7 +1509,8 @@ import {
   /* ---------------- ADAPTIVE QUIZ ENGINE ---------------- */
   function getQuestionFor(tp, diff) {
     if (tp.hasGenerator && tp.generateQuestion) return tp.generateQuestion(diff);
-    return tp.questions[diff][0];
+    const questions = tp.questions[diff];
+    return questions[Math.floor(Math.random() * questions.length)];
   }
 
   function startQuizFor(topicId, courseId = state.activeCourseId) {
@@ -1584,6 +1587,7 @@ import {
       prof.reviewInterval[quiz.topicId] = review.days;
       prof.reviewDueAt ||= {};
       prof.reviewDueAt[quiz.topicId] = review.dueAt;
+      recordAttempt(prof, quiz.topicId, quiz.score);
       state.pendingSync.push({ id: crypto.randomUUID(), topic_id: quiz.topicId, correct: quiz.score, total: quiz.maxSteps });
       const autoSent = maybeAutoNotifyTopPerformers();
       if (autoSent > 0) {
@@ -2718,6 +2722,7 @@ import {
         <p class="muted">${t('educatorSub')}</p>
       </div>
 
+      <section id="educator-tools" class="mb-2"></section>
       <section class="card-static mb-2">
         <div class="space-between mb-1">
           <div>
@@ -2945,13 +2950,15 @@ import {
     else if (state.tab === 'packs') root.innerHTML = renderStudentPacks();
     else root.innerHTML = renderStudentStats();
 
+    if (state.view === 'educator') mountEducatorTools(document.getElementById('educator-tools'), state.profiles);
     if (state.view === 'student' && state.tab === 'packs') {
       mountPackLibrary(document.getElementById('downloadable-library'), {
         profileId: state.activeProfileId,
         profile: currentProfile(),
         online: state.online,
-        onComplete(topicId, score) {
+        onComplete(topicId, score, mode = 'pack') {
           const prof = currentProfile();
+          recordAttempt(prof, topicId, score, Date.now(), mode);
           prof.xp += score * 10;
           prof.weeklyDone = Math.min(prof.weeklyGoal, prof.weeklyDone + 1);
           prof.quizAttempts ||= {};

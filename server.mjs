@@ -12,6 +12,8 @@ const files = new Map([
   ['/app.js', ['app.js', 'text/javascript']],
   ['/learning.js', ['learning.js', 'text/javascript']],
   ['/learning-design.js', ['learning-design.js', 'text/javascript']],
+  ['/reporting.js', ['reporting.js', 'text/javascript']],
+  ['/educator-tools.js', ['educator-tools.js', 'text/javascript']],
   ['/programs.js', ['programs.js', 'text/javascript']],
   ['/pack-library.js', ['pack-library.js', 'text/javascript']],
   ['/pack-format.js', ['pack-format.js', 'text/javascript']],

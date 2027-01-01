@@ -1,5 +1,13 @@
 # Learning pack workflow
 
+The current library includes original English, Hindi and Kannada drafts for
+eight topics. Regenerate these with `node content-pipeline/build-multilingual.mjs`.
+Review translations with fluent teachers. The educator review desk exports
+decisions that can be recorded with
+`node content-pipeline/record-reviews.mjs exported-reviews.json`. The ledger
+matches pack IDs and versions and does not automatically publish approvals.
+See [the field pilot guide](PILOT-AND-PARTNERS.md).
+
 Content generation runs on demand on the Vercel build machine. Students
 download only compressed lessons and need no model or continuous connection.
 
@@ -11,8 +19,9 @@ quantized Qwen model using Transformers.js on the build machine. Reference
 attribution is recorded in the output. No Gateway key or local model is needed.
 The earlier Gateway trial returned 403 and is no longer used.
 
-Set `enabled` in `cloud-job.json` to request a batch. Use a new ID for a new
-batch. The build writes `public/cloud-drafts/<id>.json` with its status,
+Add a job file to `cloud-jobs.json` and set `enabled` to request a batch.
+Use a new ID for a new batch and optionally specify `topicIds`. New generation
+runs only on Vercel. The build writes `public/cloud-drafts/<id>.json` with its status,
 source material, focus objectives and draft explanations. A failed batch
 leaves the existing student site available. Check the status before using
 the output. The model cache stays outside the website output.
@@ -22,8 +31,9 @@ review. The health explanation is withheld. See
 [cloud batch review](drafts/CLOUD-REVIEW.md). Two source-based, corrected
 draft packs cover field geometry and English agreement.
 
-After a successful build, preserve the generated artifact in the repository
-to avoid repeating inference on later deployments. Set `enabled` to false
+An optional `artifactUrl` reuses a completed published batch on later builds.
+Preserve the generated artifact in the repository when maintaining an archive.
+Set `enabled` to false
 to pause the job. Review every explanation and reference before creating
 student packs. See [learning design](LEARNING-DESIGN.md) for the prioritization
 and practice methods.

@@ -1,0 +1,14 @@
+[
+  {
+    "id": "catalog-batch-v1",
+    "status": "complete",
+    "topics": 7,
+    "reviewStatus": "pending"
+  },
+  {
+    "id": "expanded-curriculum-v2",
+    "status": "queued",
+    "topics": 0,
+    "reviewStatus": "pending"
+  }
+]

@@ -1,0 +1,9 @@
+{
+  "enabled": true,
+  "id": "expanded-curriculum-v2",
+  "catalogUrl": "https://vidya-setu-tawny.vercel.app/api/catalog",
+  "artifactUrl": "https://vidya-setu-tawny.vercel.app/cloud-drafts/expanded-curriculum-v2.json",
+  "model": "onnx-community/Qwen2.5-0.5B-Instruct",
+  "revision": "22942cb7d7ba4cc81bb4673549ca4d4614469b5e",
+  "topicIds": ["k12-plant-parts", "k12-ratios", "k12-percentages"]
+}

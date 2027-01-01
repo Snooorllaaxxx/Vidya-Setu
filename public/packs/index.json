@@ -1,42 +1,194 @@
 [
   {
     "id": "grade-5-fractions-en",
-    "version": 1,
+    "version": 2,
     "title": "Fractions and Equal Sharing",
     "language": "en",
-    "url": "/packs/grade-5-fractions-en-v1.zip",
-    "bytes": 1046
+    "url": "/packs/grade-5-fractions-en-v2.zip",
+    "bytes": 880
   },
   {
-    "id": "grade-5-water-cycle-en",
+    "id": "grade-5-fractions-hi",
     "version": 1,
-    "title": "The Water Cycle",
-    "language": "en",
-    "url": "/packs/grade-5-water-cycle-en-v1.zip",
-    "bytes": 1082
+    "title": "भिन्न और समान बाँट",
+    "language": "hi",
+    "url": "/packs/grade-5-fractions-hi-v1.zip",
+    "bytes": 974
+  },
+  {
+    "id": "grade-5-fractions-kn",
+    "version": 1,
+    "title": "ಭಿನ್ನರಾಶಿಗಳು ಮತ್ತು ಸಮಾನ ಹಂಚಿಕೆ",
+    "language": "kn",
+    "url": "/packs/grade-5-fractions-kn-v1.zip",
+    "bytes": 1055
   },
   {
     "id": "grade-5-shop-math-en",
-    "version": 1,
+    "version": 2,
     "title": "Money at the Village Shop",
     "language": "en",
-    "url": "/packs/grade-5-shop-math-en-v1.zip",
-    "bytes": 1007
+    "url": "/packs/grade-5-shop-math-en-v2.zip",
+    "bytes": 899
+  },
+  {
+    "id": "grade-5-shop-math-hi",
+    "version": 1,
+    "title": "गाँव की दुकान पर पैसे",
+    "language": "hi",
+    "url": "/packs/grade-5-shop-math-hi-v1.zip",
+    "bytes": 1060
+  },
+  {
+    "id": "grade-5-shop-math-kn",
+    "version": 1,
+    "title": "ಗ್ರಾಮದ ಅಂಗಡಿಯಲ್ಲಿ ಹಣ",
+    "language": "kn",
+    "url": "/packs/grade-5-shop-math-kn-v1.zip",
+    "bytes": 1042
   },
   {
     "id": "grade-5-field-geometry-en",
-    "version": 1,
+    "version": 2,
     "title": "Field Area and Fencing",
     "language": "en",
-    "url": "/packs/grade-5-field-geometry-en-v1.zip",
-    "bytes": 962
+    "url": "/packs/grade-5-field-geometry-en-v2.zip",
+    "bytes": 894
+  },
+  {
+    "id": "grade-5-field-geometry-hi",
+    "version": 1,
+    "title": "खेत का क्षेत्रफल और बाड़",
+    "language": "hi",
+    "url": "/packs/grade-5-field-geometry-hi-v1.zip",
+    "bytes": 1051
+  },
+  {
+    "id": "grade-5-field-geometry-kn",
+    "version": 1,
+    "title": "ಹೊಲದ ವಿಸ್ತೀರ್ಣ ಮತ್ತು ಬೇಲಿ",
+    "language": "kn",
+    "url": "/packs/grade-5-field-geometry-kn-v1.zip",
+    "bytes": 1044
+  },
+  {
+    "id": "grade-5-water-cycle-en",
+    "version": 2,
+    "title": "The Water Cycle",
+    "language": "en",
+    "url": "/packs/grade-5-water-cycle-en-v2.zip",
+    "bytes": 811
+  },
+  {
+    "id": "grade-5-water-cycle-hi",
+    "version": 1,
+    "title": "जल चक्र",
+    "language": "hi",
+    "url": "/packs/grade-5-water-cycle-hi-v1.zip",
+    "bytes": 976
+  },
+  {
+    "id": "grade-5-water-cycle-kn",
+    "version": 1,
+    "title": "ಜಲಚಕ್ರ",
+    "language": "kn",
+    "url": "/packs/grade-5-water-cycle-kn-v1.zip",
+    "bytes": 1000
   },
   {
     "id": "grade-5-english-agreement-en",
-    "version": 1,
+    "version": 2,
     "title": "Everyday English with Is, Am and Are",
     "language": "en",
-    "url": "/packs/grade-5-english-agreement-en-v1.zip",
-    "bytes": 899
+    "url": "/packs/grade-5-english-agreement-en-v2.zip",
+    "bytes": 859
+  },
+  {
+    "id": "grade-5-english-agreement-hi",
+    "version": 1,
+    "title": "अंग्रेज़ी में Is, Am और Are",
+    "language": "hi",
+    "url": "/packs/grade-5-english-agreement-hi-v1.zip",
+    "bytes": 969
+  },
+  {
+    "id": "grade-5-english-agreement-kn",
+    "version": 1,
+    "title": "ಇಂಗ್ಲಿಷಿನಲ್ಲಿ Is, Am ಮತ್ತು Are",
+    "language": "kn",
+    "url": "/packs/grade-5-english-agreement-kn-v1.zip",
+    "bytes": 1000
+  },
+  {
+    "id": "grade-4-plant-parts-en",
+    "version": 1,
+    "title": "Parts of a Plant",
+    "language": "en",
+    "url": "/packs/grade-4-plant-parts-en-v1.zip",
+    "bytes": 795
+  },
+  {
+    "id": "grade-4-plant-parts-hi",
+    "version": 1,
+    "title": "पौधे के भाग",
+    "language": "hi",
+    "url": "/packs/grade-4-plant-parts-hi-v1.zip",
+    "bytes": 926
+  },
+  {
+    "id": "grade-4-plant-parts-kn",
+    "version": 1,
+    "title": "ಸಸ್ಯದ ಭಾಗಗಳು",
+    "language": "kn",
+    "url": "/packs/grade-4-plant-parts-kn-v1.zip",
+    "bytes": 984
+  },
+  {
+    "id": "grade-6-ratios-en",
+    "version": 1,
+    "title": "Understanding Ratios",
+    "language": "en",
+    "url": "/packs/grade-6-ratios-en-v1.zip",
+    "bytes": 886
+  },
+  {
+    "id": "grade-6-ratios-hi",
+    "version": 1,
+    "title": "अनुपात समझें",
+    "language": "hi",
+    "url": "/packs/grade-6-ratios-hi-v1.zip",
+    "bytes": 1010
+  },
+  {
+    "id": "grade-6-ratios-kn",
+    "version": 1,
+    "title": "ಅನುಪಾತಗಳನ್ನು ಅರ್ಥಮಾಡಿಕೊಳ್ಳಿ",
+    "language": "kn",
+    "url": "/packs/grade-6-ratios-kn-v1.zip",
+    "bytes": 1015
+  },
+  {
+    "id": "grade-7-percentages-en",
+    "version": 1,
+    "title": "Percentages in Daily Life",
+    "language": "en",
+    "url": "/packs/grade-7-percentages-en-v1.zip",
+    "bytes": 861
+  },
+  {
+    "id": "grade-7-percentages-hi",
+    "version": 1,
+    "title": "दैनिक जीवन में प्रतिशत",
+    "language": "hi",
+    "url": "/packs/grade-7-percentages-hi-v1.zip",
+    "bytes": 968
+  },
+  {
+    "id": "grade-7-percentages-kn",
+    "version": 1,
+    "title": "ದೈನಂದಿನ ಜೀವನದಲ್ಲಿ ಶೇಕಡಾವಾರು",
+    "language": "kn",
+    "url": "/packs/grade-7-percentages-kn-v1.zip",
+    "bytes": 987
   }
 ]

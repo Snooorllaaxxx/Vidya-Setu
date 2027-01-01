@@ -24,3 +24,21 @@ export function refreshWeek(profile, now = Date.now()) {
 export function accuracy(right = 0, wrong = 0) {
   return right + wrong ? Math.round(100 * right / (right + wrong)) : 0;
 }
+
+export function migrateLegacyProfiles(legacy) {
+  if (!Array.isArray(legacy?.profiles) || !legacy.profiles.length) return null;
+  const profiles = legacy.profiles.map((profile, index) => ({
+    ...profile,
+    loginId: `VS-LOCAL-${index + 1}`,
+    village: profile.village || 'Local device',
+    school: profile.school || 'Local school',
+    projects: profile.projects || {},
+    quizAttempts: profile.quizAttempts || {},
+    reviewDueAt: profile.reviewDueAt || {}
+  }));
+  const accounts = profiles.map(p => ({
+    loginId: p.loginId, role: 'student', profileId: p.id, name: p.name, label: p.grade
+  }));
+  const active = profiles.find(p => p.id === legacy.activeProfileId) || profiles[0];
+  return { profiles, accounts, activeProfileId: active.id, activeLoginId: active.loginId };
+}

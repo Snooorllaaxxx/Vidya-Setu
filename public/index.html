@@ -3,8 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VidyaSetu — Rural K–12 Offline-First Learning</title>
-<meta name="description" content="VidyaSetu is an ultra-lightweight, high-contrast, offline-first micro-learning platform built for rural K-12 students with shared-phone profiles, audio read-aloud, adaptive quizzes, and multilingual support.">
+<title>VidyaSetu — Rural K–12 Courses, Gov Sanctions &amp; Community Teaching Hubs</title>
+<meta name="description" content="VidyaSetu empowers rural K-12 learners with offline-first courses, per-login auto-resume, top-3 merit nominations for government higher-education sanctions, and community teaching hubs at nearby government hospitals and societies.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B5D46'/%3E%3Cpath d='M4 23h24M6 23v-8a10 10 0 0 1 20 0v8M11 23v-6M16 23v-8M21 23v-6' stroke='%23fff' stroke-width='2.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
@@ -13,46 +14,75 @@
   <div class="header-inner">
     <button class="brand" id="btn-brand" aria-label="VidyaSetu Home">
       <span class="brand-mark" aria-hidden="true">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
           <path d="M2 18h20"/><path d="M4 18V11a8 8 0 0 1 16 0v7"/><path d="M8 18v-5"/><path d="M12 18v-7"/><path d="M16 18v-5"/>
         </svg>
       </span>
       <span>
         <span class="brand-name">VidyaSetu</span>
-        <span class="brand-tag" data-i18n="brandTag">Rural K–12 Micro-Learning</span>
+        <span class="brand-tag" data-i18n="brandTag">Rural K–12 Courses &amp; Hubs</span>
       </span>
     </button>
 
     <nav class="nav-main" aria-label="Primary navigation">
       <button class="nav-btn" data-view="landing" id="nav-landing" data-i18n="navMission">Mission</button>
       <button class="nav-btn" data-view="student" id="nav-student" data-i18n="navStudent">Student App</button>
-      <button class="nav-btn" data-view="educator" id="nav-educator" data-i18n="navEducator">Educator View</button>
+      <button class="nav-btn" data-view="sanctions" id="nav-sanctions" data-i18n="navSanctions">Gov Sanctions</button>
+      <button class="nav-btn" data-view="hubs" id="nav-hubs" data-i18n="navHubs">Teaching Hubs</button>
+      <button class="nav-btn" data-view="educator" id="nav-educator" data-i18n="navEducator">Educator Desk</button>
     </nav>
 
     <div class="header-controls">
+      <button class="login-pill-btn" id="btn-open-login" title="Switch Login ID &amp; Auto-Resume Task">
+        <span class="login-dot" aria-hidden="true"></span>
+        <span id="active-login-label">VS-STU-101</span>
+      </button>
+
       <div class="lang-group" role="group" aria-label="Language switcher">
         <button class="lang-btn" data-lang="en">EN</button>
         <button class="lang-btn" data-lang="hi">हिं</button>
         <button class="lang-btn" data-lang="kn">ಕನ್ನಡ</button>
       </div>
-      <button class="net-btn" id="btn-net-toggle" aria-pressed="false" title="Toggle simulated offline mode">
-        <span class="net-dot" aria-hidden="true"></span>
-        <span id="net-label">Online</span>
+
+      <button class="toggle-pill" id="btn-net-toggle" role="switch" aria-checked="true" title="Toggle Online / Offline simulation">
+        <span class="toggle-track" aria-hidden="true"><span class="toggle-thumb"></span></span>
+        <span class="toggle-text" id="net-label">Online</span>
       </button>
     </div>
   </div>
 </header>
 
+<div class="demo-notice" role="note">
+  Demonstration workspace · Nominations, teacher orders and Login IDs are local examples. No government submissions or teacher dispatches are sent.
+</div>
+
 <div class="subnav-bar" id="student-subnav" hidden>
   <div class="subnav-inner">
     <div class="subnav-tabs" role="tablist" aria-label="Student App sections">
       <button class="tab-btn" role="tab" data-tab="home" data-i18n="tabHome">Home</button>
+      <button class="tab-btn" role="tab" data-tab="courses" data-i18n="tabCourses">Courses</button>
       <button class="tab-btn" role="tab" data-tab="learn" data-i18n="tabLearn">Learn</button>
       <button class="tab-btn" role="tab" data-tab="quiz" data-i18n="tabQuiz">Quiz</button>
+      <button class="tab-btn" role="tab" data-tab="invites" data-i18n="tabInvites">Hub Invites</button>
       <button class="tab-btn" role="tab" data-tab="packs" data-i18n="tabPacks">Offline Packs</button>
       <button class="tab-btn" role="tab" data-tab="stats" data-i18n="tabStats">Stats</button>
     </div>
     <div class="profile-chip-bar" id="profile-switcher-bar"></div>
+  </div>
+</div>
+
+<!-- Login ID & Auto-Resume Drawer / Modal -->
+<div class="modal-backdrop" id="login-modal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="login-modal-title">
+    <div class="space-between mb-1">
+      <div>
+        <span class="badge badge-primary">Session Continuity</span>
+        <h2 id="login-modal-title" class="mt-1" style="margin-bottom:0.2rem;">Sign In / Switch Login ID</h2>
+      </div>
+      <button class="btn btn-sm" id="btn-close-login" aria-label="Close login modal">✕</button>
+    </div>
+    <p class="small muted">Opening VidyaSetu with any Login ID automatically restores your previously initiated lesson, mid-quiz question, or course project task.</p>
+    <div id="login-modal-body"></div>
   </div>
 </div>
 
@@ -62,8 +92,8 @@
 
 <footer class="site-footer">
   <div class="footer-inner">
-    <div><strong>VidyaSetu</strong> — <span data-i18n="footerNote">High-contrast, offline-first micro-learning built for rural K–12 schools and shared family phones.</span></div>
-    <div>Zero external trackers · Audio-assisted · Offline-ready</div>
+    <div><strong>VidyaSetu</strong> — <span data-i18n="footerNote">Offline-first rural K–12 courses, merit-based government higher-education sanctions, and community teaching hubs.</span></div>
+    <div>Per-Login Auto-Resume · Audio-Assisted · Zero Trackers</div>
   </div>
 </footer>
 

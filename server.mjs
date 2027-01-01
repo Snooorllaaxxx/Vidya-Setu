@@ -4,12 +4,14 @@ import { fileURLToPath } from 'node:url';
 import catalog from './api/catalog.js';
 import attempts from './api/attempts.js';
 import summary from './api/summary.js';
+import programs from './api/programs.js';
 
 const files = new Map([
   ['/', ['index.html', 'text/html']],
   ['/index.html', ['index.html', 'text/html']],
   ['/app.js', ['app.js', 'text/javascript']],
   ['/learning.js', ['learning.js', 'text/javascript']],
+  ['/programs.js', ['programs.js', 'text/javascript']],
   ['/sw.js', ['sw.js', 'text/javascript']],
   ['/styles.css', ['styles.css', 'text/css']]
 ]);
@@ -18,6 +20,7 @@ createServer(async (req, res) => {
   if (path === '/api/catalog') return catalog(req, res);
   if (path === '/api/attempts') return attempts(req, res);
   if (path === '/api/summary') return summary(req, res);
+  if (path === '/api/programs') return programs(req, res);
   const file = files.get(path);
   if (!file) { res.writeHead(404); return res.end('Not found'); }
   try {

@@ -1,10 +1,13 @@
 # Vidya Setu
 
-Vidya Setu is a lightweight, offline-first learning prototype for rural K–12 learners. It preserves the original high-contrast interface and adds a Supabase curriculum catalog and anonymous practice-summary sync.
+Vidya Setu is an offline-first rural K–12 learning prototype with structured courses, teaching-hub demonstrations and per-login session resume.
 
 ## Features
 
-- Five visual concept cards across mathematics, science, English and digital safety
+- Eight visual concept cards across mathematics, science, English and digital safety
+- Three structured courses with weighted progress and local nomination demonstrations
+- Teaching-hub planning, audience filters, invitation drafts and local status tracking
+- Per-login task and quiz resume on the current device
 - Rule-based adaptive quizzes, randomized mathematics questions and progressive hints
 - English, Hindi and Kannada interface and concept translations, with browser read-aloud where supported
 - Shared-device profiles, XP, weekly goals and date-based review reminders
@@ -12,7 +15,7 @@ Vidya Setu is a lightweight, offline-first learning prototype for rural K–12 l
 - Retryable anonymous practice-summary sync to Supabase
 - Weekly aggregate analytics, a copyable educator digest, a local roster and CSV export
 
-Profiles, names, goals and the roster stay in browser storage on the device. Supabase receives only a random attempt ID, topic and score. Analytics combine connected devices and do not distinguish schools. The initial profiles and roster are sample data. Institutional verification and cross-device profile sharing are outside this prototype. Quiz text and some interface labels remain English. Read-aloud voice availability depends on the browser and device.
+Profiles, names, proposals, nominations, teacher orders and the roster stay in browser storage. The nomination and hub screens are demonstrations and do not submit to government or contact teachers. Login IDs select local example sessions. Supabase receives anonymous practice summaries and supplies curriculum, course and venue reference data. Analytics combine connected devices and do not distinguish schools. Quiz text and some interface labels remain English. Read-aloud voice availability depends on the browser and device.
 
 ## Run locally
 
@@ -27,9 +30,9 @@ The app can open without database configuration using bundled content. Sync rema
 
 ## Database
 
-Versioned SQL is in `supabase/migrations`. The first migration creates the topic catalog and anonymous practice-event tables. The second seeds five topics. The third normalizes subjects, concept cards, glossary terms and fixed quiz questions into related tables. All three were applied to the connected VidyaSetu project.
+Versioned SQL is in `supabase/migrations`. The first migration creates the topic catalog and anonymous practice-event tables. The second seeds five topics. The third normalizes subjects, concept cards, glossary terms and fixed quiz questions. The fourth adds three topics, courses, ordered course-topic links and a hub-venue directory. These migrations were applied to the connected VidyaSetu project.
 
-The new tables use PostgreSQL identity sequences for their primary keys. Topics reference subjects, and cards, glossary terms and questions reference topics. The catalog endpoint assembles its response from these records. Edit the related records to change card text, glossary entries or fixed questions. Topic metadata remains in `vidya_set_catalog`. Math questions are generated in the browser.
+The curriculum tables use PostgreSQL identity sequences for their primary keys. Topics reference subjects, and cards, glossary terms and questions reference topics. The catalog endpoint assembles its response from these records. The program-directory endpoint reads course and venue reference data. Topic metadata remains in `vidya_set_catalog`. Math questions are generated in the browser.
 
 For another Supabase project, apply the migrations in filename order using the Supabase migration workflow. Keep the application environment values outside the repository. The catalog contains the complete card and question content. Randomized math generators run locally.
 
@@ -44,7 +47,7 @@ Import this repository as a Vercel project. The included `vercel.json` serves `p
 ## Project layout
 
 - `public/` contains the interface, learning logic and offline shell.
-- `api/` contains the catalog, practice-sync and weekly-summary endpoints.
+- `api/` contains the catalog, program directory, practice-sync and weekly-summary endpoints.
 - `lib/` contains the database request helper and relational catalog assembly.
 - `supabase/migrations/` contains schema and curriculum changes.
 - `tests/` contains the Node.js test suite.

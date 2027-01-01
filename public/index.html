@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VidyaSetu — Rural K–12 Offline-First Learning</title>
+<meta name="description" content="VidyaSetu is an ultra-lightweight, high-contrast, offline-first micro-learning platform built for rural K-12 students with shared-phone profiles, audio read-aloud, adaptive quizzes, and multilingual support.">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <button class="brand" id="btn-brand" aria-label="VidyaSetu Home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2 18h20"/><path d="M4 18V11a8 8 0 0 1 16 0v7"/><path d="M8 18v-5"/><path d="M12 18v-7"/><path d="M16 18v-5"/>
+        </svg>
+      </span>
+      <span>
+        <span class="brand-name">VidyaSetu</span>
+        <span class="brand-tag" data-i18n="brandTag">Rural K–12 Micro-Learning</span>
+      </span>
+    </button>
+
+    <nav class="nav-main" aria-label="Primary navigation">
+      <button class="nav-btn" data-view="landing" id="nav-landing" data-i18n="navMission">Mission</button>
+      <button class="nav-btn" data-view="student" id="nav-student" data-i18n="navStudent">Student App</button>
+      <button class="nav-btn" data-view="educator" id="nav-educator" data-i18n="navEducator">Educator View</button>
+    </nav>
+
+    <div class="header-controls">
+      <div class="lang-group" role="group" aria-label="Language switcher">
+        <button class="lang-btn" data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="hi">हिं</button>
+        <button class="lang-btn" data-lang="kn">ಕನ್ನಡ</button>
+      </div>
+      <button class="net-btn" id="btn-net-toggle" aria-pressed="false" title="Toggle simulated offline mode">
+        <span class="net-dot" aria-hidden="true"></span>
+        <span id="net-label">Online</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="subnav-bar" id="student-subnav" hidden>
+  <div class="subnav-inner">
+    <div class="subnav-tabs" role="tablist" aria-label="Student App sections">
+      <button class="tab-btn" role="tab" data-tab="home" data-i18n="tabHome">Home</button>
+      <button class="tab-btn" role="tab" data-tab="learn" data-i18n="tabLearn">Learn</button>
+      <button class="tab-btn" role="tab" data-tab="quiz" data-i18n="tabQuiz">Quiz</button>
+      <button class="tab-btn" role="tab" data-tab="packs" data-i18n="tabPacks">Offline Packs</button>
+      <button class="tab-btn" role="tab" data-tab="stats" data-i18n="tabStats">Stats</button>
+    </div>
+    <div class="profile-chip-bar" id="profile-switcher-bar"></div>
+  </div>
+</div>
+
+<div class="toast-banner" id="banner-area" aria-live="polite"></div>
+
+<main id="app-root"></main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div><strong>VidyaSetu</strong> — <span data-i18n="footerNote">High-contrast, offline-first micro-learning built for rural K–12 schools and shared family phones.</span></div>
+    <div>Zero external trackers · Audio-assisted · Offline-ready</div>
+  </div>
+</footer>
+
+<script type="module" src="/app.js"></script>
+</body>
+</html>

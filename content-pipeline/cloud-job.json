@@ -1,0 +1,6 @@
+{
+  "enabled": true,
+  "id": "water-cycle-cloud",
+  "source": "content-pipeline/sources/water-cycle-en.txt",
+  "model": "nvidia/nemotron-3.5-lightning-free"
+}

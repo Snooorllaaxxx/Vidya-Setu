@@ -17,6 +17,7 @@ if (process.env.LLM_API_KEY) headers.Authorization = 'Bearer ' + process.env.LLM
 const response = await fetch(process.env.LLM_BASE_URL.replace(/\/$/, '') + '/chat/completions', {
   method: 'POST', headers,
   body: JSON.stringify({ model: process.env.LLM_MODEL, temperature: 0.2, max_tokens: 2200,
+    ...(process.env.LLM_REASONING_EFFORT ? { reasoning_effort: process.env.LLM_REASONING_EFFORT } : {}),
     ...(process.env.LLM_JSON_SCHEMA === '1' ? { response_format: {
       type: 'json_schema', json_schema: { name: 'lesson', schema: lessonSchema }
     } } : {}),

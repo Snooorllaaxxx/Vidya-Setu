@@ -1,7 +1,28 @@
 # Learning pack workflow
 
-The model runs on the content creator's computer. Students download only the
-compressed lesson and need no model, API key or continuous connection.
+Content generation runs on demand in the Vercel build through AI Gateway.
+Students download only compressed lessons and need no model or continuous
+connection. The local workflow below remains available as an optional tool.
+
+## Cloud generation
+
+The cloud job in `cloud-job.json` uses the free gateway model
+`nvidia/nemotron-3.5-lightning-free`. The exact local Qwen 0.5B model is not
+listed as a gateway chat model. The free model is a different model and its
+provider may retain prompts and responses. Use public or original content only.
+Availability and pricing can change. The build checks the live catalog and
+stops if the selected model is not listed as free.
+
+To request a draft, set the job to enabled with a new ID, source file and model,
+then deploy through the connected Vercel project. The build uses the project's
+Vercel OIDC token or an AI Gateway key configured in the build environment.
+It writes a draft to `public/cloud-drafts/<id>.json`. The draft is outside the
+student pack catalog. Commit the generated artifact after reviewing it so
+later builds skip the same job. Set `enabled` to false to pause generation.
+Use a new ID for each new draft.
+
+Review all generated facts and answers before building a student pack.
+No local model process is needed for this workflow.
 
 ## 1. Select a source
 
@@ -20,7 +41,7 @@ This saves the extracted text and a `.source.json` attribution file. Inspect
 the text for navigation, missing equations and formatting before using it.
 For PDFs or scanned books, extract and check the relevant section first.
 
-## 2. Run a small model
+## 2. Optional local generation
 
 The prototype was generated with [Qwen2.5-0.5B-Instruct GGUF](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF)
 using [llama.cpp](https://github.com/ggml-org/llama.cpp). The Q4_K_M model is

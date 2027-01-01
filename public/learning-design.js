@@ -1,6 +1,11 @@
 // Curriculum priorities are editorial estimates. They are not measured learning gains.
 const goals = (items) => items.map(([id, label, weight, requires = []]) => ({ id, label, weight, requires }));
 export const objectives = {
+  'k12-newtons-laws': goals([
+    ['inertia', 'Explain inertia and balanced forces', 3],
+    ['force', 'Calculate acceleration from net force and mass', 2],
+    ['pairs', 'Identify force pairs acting on different objects', 1]
+  ]),
   'k12-plant-parts': goals([
     ['roots', 'Describe how roots anchor plants and absorb water', 3],
     ['stem', 'Explain how stems support plants and carry water', 2],

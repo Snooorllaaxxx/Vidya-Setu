@@ -3,6 +3,7 @@ import { mountPackLibrary } from './pack-library.js';
 import { recommendTopics } from './learning-design.js';
 import { recordAttempt } from './reporting.js';
 import { mountEducatorTools } from './educator-tools.js';
+import { mountMotionLab } from './motion-diagrams.js';
 import {
   courseProgress,
   rankCourse,
@@ -1510,7 +1511,11 @@ import {
   function getQuestionFor(tp, diff) {
     if (tp.hasGenerator && tp.generateQuestion) return tp.generateQuestion(diff);
     const questions = tp.questions[diff];
-    return questions[Math.floor(Math.random() * questions.length)];
+    const q = questions[Math.floor(Math.random() * questions.length)];
+    if (typeof q.q !== 'object') return q;
+    const translate = value => typeof value === 'object' ? loc(value) : value;
+    return { ...q, q: translate(q.q), options: q.options.map(translate),
+      hint1: translate(q.hint1), hint2: translate(q.hint2), explain: translate(q.explain) };
   }
 
   function startQuizFor(topicId, courseId = state.activeCourseId) {
@@ -2013,6 +2018,7 @@ import {
           <div class="diagram-frame">${tp.svg}</div>
           <div class="rule-box">${loc(tp.keyRule)}</div>
           <p>${loc(tp.summary)}</p>
+          ${tp.id === 'k12-newtons-laws' ? `<p class="muted small">Draft lesson · teacher review pending. <a href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/newtons-laws-of-motion/" target="_blank" rel="noopener">NASA reference</a></p><section id="motion-lab" class="card-muted mt-2"></section>` : ''}
 
           <div class="mt-2">
             <h3>Key Word Hints (Tap to define)</h3>
@@ -2951,6 +2957,7 @@ import {
     else root.innerHTML = renderStudentStats();
 
     if (state.view === 'educator') mountEducatorTools(document.getElementById('educator-tools'), state.profiles);
+    if (state.view === 'student' && state.tab === 'learn') mountMotionLab(document.getElementById('motion-lab'), state.lang);
     if (state.view === 'student' && state.tab === 'packs') {
       mountPackLibrary(document.getElementById('downloadable-library'), {
         profileId: state.activeProfileId,

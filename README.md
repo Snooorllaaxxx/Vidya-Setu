@@ -43,6 +43,19 @@ For another Supabase project, apply the migrations in filename order using the S
 
 ## Learning packs and educator tools
 
+### Newton’s laws demonstration
+
+Open Student App → Learn and select **Newton’s Laws of Motion (Grade 9)**.
+Use the three law buttons to switch diagrams. On the second law, adjust mass
+and net force to see the calculated acceleration. Select Quiz for adaptive
+practice. English, Hindi and Kannada draft ZIPs are available under Offline
+Packs. Download a pack while connected to study it later.
+
+The lesson uses the NASA Glenn explanation as a reference. The calculator
+shows theoretical values for constant mass and net force. The lesson and
+translations await independent teacher review. Rebuild the ZIPs with
+`node content-pipeline/build-motion.mjs`.
+
 Open Student App → Offline Packs to download a ZIP, study its extracted content offline and practise. The multilingual packs are original drafts, awaiting independent teacher review. A successful first online visit is required to cache the application shell.
 
 Open Educator → Content review desk to inspect a pack, record checks and export review decisions. Import the exported JSON on another device or record it in the repository with `node content-pipeline/record-reviews.mjs exported-reviews.json`. This ledger does not verify reviewer identity or automatically publish content. School reports and delayed-practice pairs use local history and are not a controlled measure of learning gains. See [the pilot guide](content-pipeline/PILOT-AND-PARTNERS.md) for a proposed field process.

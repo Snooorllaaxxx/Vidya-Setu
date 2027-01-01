@@ -190,5 +190,29 @@
     "language": "kn",
     "url": "/packs/grade-7-percentages-kn-v1.zip",
     "bytes": 987
+  },
+  {
+    "id": "grade-9-newtons-laws-en",
+    "version": 1,
+    "title": "Newton’s Laws of Motion",
+    "language": "en",
+    "url": "/packs/grade-9-newtons-laws-en-v1.zip",
+    "bytes": 1440
+  },
+  {
+    "id": "grade-9-newtons-laws-hi",
+    "version": 1,
+    "title": "न्यूटन के गति के नियम",
+    "language": "hi",
+    "url": "/packs/grade-9-newtons-laws-hi-v1.zip",
+    "bytes": 1691
+  },
+  {
+    "id": "grade-9-newtons-laws-kn",
+    "version": 1,
+    "title": "ನ್ಯೂಟನ್‌ನ ಚಲನೆಯ ನಿಯಮಗಳು",
+    "language": "kn",
+    "url": "/packs/grade-9-newtons-laws-kn-v1.zip",
+    "bytes": 1713
   }
 ]

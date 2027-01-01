@@ -68,7 +68,10 @@ try {
       if (typeof explanation !== 'string' || !explanation.trim()) throw new Error('Empty model output for ' + topic.id);
       // Keep reference attribution in the artifact without redistributing the source excerpt.
       delete source.referenceExcerpt;
-      batch.topics.push({ id: topic.id, status: 'draft', focus, source, reference: referenceStatus, explanation: explanation.trim() });
+      const draft = topic.id === 'k12-health-hygiene'
+        ? { reviewNote: 'Health explanations require qualified review before sharing.' }
+        : { explanation: explanation.trim() };
+      batch.topics.push({ id: topic.id, status: 'draft', focus, source, reference: referenceStatus, ...draft });
       console.log('Generated draft for ' + topic.id);
     }
   } finally { await generate.dispose(); }

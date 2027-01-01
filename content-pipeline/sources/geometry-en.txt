@@ -1,0 +1,7 @@
+Field area and fencing
+
+Length and width measure two sides of a rectangle. Use the same unit for both measurements. Perimeter is the distance around the edge. For a rectangle, perimeter is 2 × (length + width).
+
+Area measures the surface inside the rectangle. Multiply length by width. If both lengths are measured in metres, area is in square metres.
+
+A rectangular field is 8 metres long and 5 metres wide. Its perimeter is 2 × (8 + 5) = 26 metres. Its area is 8 × 5 = 40 square metres.

@@ -17,6 +17,11 @@ source material, focus objectives and draft explanations. A failed batch
 leaves the existing student site available. Check the status before using
 the output. The model cache stays outside the website output.
 
+The first batch completed on Vercel. Its drafts contain errors and are pending
+review. The health explanation is withheld. See
+[cloud batch review](drafts/CLOUD-REVIEW.md). Two source-based, corrected
+draft packs cover field geometry and English agreement.
+
 After a successful build, preserve the generated artifact in the repository
 to avoid repeating inference on later deployments. Set `enabled` to false
 to pause the job. Review every explanation and reference before creating

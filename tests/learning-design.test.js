@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import { objectives, focusObjectives, recommendTopics } from '../public/learning-design.js';
 import { mixedQuestions } from '../public/pack-library.js';
 import { extractReference, fetchReference } from '../content-pipeline/cloud-corpus.mjs';
@@ -39,4 +40,14 @@ test('reference extraction removes page furniture and handles failed downloads',
   assert.match(extractReference(html), /Equal parts/);
   assert.doesNotMatch(extractReference(html), /Menu|unused/);
   await assert.rejects(fetchReference({ url: 'https://example.invalid' }, async () => ({ ok: false, status: 404 })));
+});
+
+test('saved cloud batch is complete and remains pending review', async () => {
+  const batch = JSON.parse(await readFile(new URL('../public/cloud-drafts/catalog-batch-v1.json', import.meta.url), 'utf8'));
+  assert.equal(batch.status, 'complete');
+  assert.equal(batch.reviewStatus, 'pending');
+  assert.equal(batch.topics.length, 7);
+  assert.ok(batch.topics.every(topic => topic.status === 'draft' && topic.focus.length > 0));
+  assert.equal(batch.topics.find(topic => topic.id === 'k12-health-hygiene').explanation, undefined);
+  assert.equal(batch.topics.filter(topic => topic.reference?.status === 'downloaded').length, 3);
 });

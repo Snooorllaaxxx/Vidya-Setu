@@ -26,7 +26,7 @@ test('published ZIP extracts to a valid offline lesson', async () => {
 
 test('every catalog ZIP matches its metadata and contains three answer explanations', async () => {
   const index = JSON.parse(await readFile(new URL('../public/packs/index.json', import.meta.url), 'utf8'));
-  assert.ok(index.length >= 3);
+  assert.ok(index.length >= 5);
   for (const item of index) {
     const file = await readFile(new URL('../public' + item.url, import.meta.url));
     const bytes = file.buffer.slice(file.byteOffset, file.byteOffset + file.byteLength);

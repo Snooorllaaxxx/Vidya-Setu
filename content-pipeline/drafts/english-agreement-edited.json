@@ -1,0 +1,19 @@
+{
+  "title": "Everyday English with Is, Am and Are",
+  "language": "en",
+  "theory": [
+    { "heading": "Find the subject", "text": "The subject tells who or what the sentence is about. In “The child is ready”, the subject is “The child”." },
+    { "heading": "Choose the verb", "text": "Use am with I. Use is with he, she, it or one person or thing. Use are with you, we, they or more than one person or thing." },
+    { "heading": "Try it", "text": "I am ready. The child is ready. The children are ready. You are ready." }
+  ],
+  "cards": [
+    { "front": "Which word goes with I?", "back": "Am, as in “I am ready”." },
+    { "front": "Which word goes with they?", "back": "Are, as in “They are ready”." },
+    { "front": "What is the subject of “The child is ready”?", "back": "The child." }
+  ],
+  "questions": [
+    { "prompt": "Choose the word for “I ___ ready.”", "options": ["is", "am", "are"], "answer": 1, "hint": "Use am with I.", "explanation": "The sentence is “I am ready.”" },
+    { "prompt": "Choose the word for “The birds ___ in the tree.”", "options": ["are", "is", "am"], "answer": 0, "hint": "Birds means more than one bird.", "explanation": "Use are with the plural subject “The birds”." },
+    { "prompt": "Choose the word for “My friend ___ here.”", "options": ["am", "are", "is"], "answer": 2, "hint": "My friend refers to one person.", "explanation": "Use is with one friend. “My friend is here.”" }
+  ]
+}

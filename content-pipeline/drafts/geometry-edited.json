@@ -1,0 +1,19 @@
+{
+  "title": "Field Area and Fencing",
+  "language": "en",
+  "theory": [
+    { "heading": "Measure the sides", "text": "A rectangle has equal opposite sides. Measure length and width in the same unit." },
+    { "heading": "Perimeter", "text": "Perimeter is the distance around the edge. A field 8 metres long and 5 metres wide needs 2 × (8 + 5) = 26 metres of fencing." },
+    { "heading": "Area", "text": "Area measures the surface inside. Multiply length by width. The same field has area 8 × 5 = 40 square metres." }
+  ],
+  "cards": [
+    { "front": "What is perimeter?", "back": "The distance around a shape." },
+    { "front": "How do you find a rectangle's area?", "back": "Multiply length by width using the same unit." },
+    { "front": "What unit measures area when sides are in metres?", "back": "Square metres." }
+  ],
+  "questions": [
+    { "prompt": "A field is 6 metres long and 4 metres wide. What is its perimeter?", "options": ["10 metres", "20 metres", "24 metres"], "answer": 1, "hint": "Add the length and width, then double.", "explanation": "2 × (6 + 4) = 20 metres." },
+    { "prompt": "A rectangle is 7 metres long and 3 metres wide. What is its area?", "options": ["21 square metres", "20 square metres", "10 square metres"], "answer": 0, "hint": "Multiply 7 by 3.", "explanation": "7 × 3 = 21 square metres." },
+    { "prompt": "A garden is 9 metres long and 2 metres wide. How much fencing goes around it?", "options": ["18 metres", "11 metres", "22 metres"], "answer": 2, "hint": "Fencing goes around all four sides.", "explanation": "2 × (9 + 2) = 22 metres." }
+  ]
+}

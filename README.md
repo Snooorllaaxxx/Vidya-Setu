@@ -40,8 +40,9 @@ For another Supabase project, apply the migrations in filename order using the S
 
 ## Tests
 
-The Grade 5 English fractions, water cycle and village shop mathematics prototypes
-are available under Student App → Offline Packs. Each ZIP is about 1 KB and
+The Grade 5 English fractions, water cycle, village shop mathematics, field
+geometry and English agreement prototypes are available under Student App →
+Offline Packs. Each ZIP is about 1 KB and
 extracts the lesson into IndexedDB. After the initial
 online visit, the cached app and downloaded lesson can be used offline. Three-question
 practice updates local progress and queues an anonymous Supabase summary for sync.

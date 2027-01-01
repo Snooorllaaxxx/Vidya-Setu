@@ -7,7 +7,9 @@
   "sources": {
     "k12-fractions": "content-pipeline/sources/fractions-en.txt",
     "k12-water-cycle": "content-pipeline/sources/water-cycle-en.txt",
-    "k12-shop-math": "content-pipeline/sources/shop-math-en.txt"
+    "k12-shop-math": "content-pipeline/sources/shop-math-en.txt",
+    "k12-geometry-measure": "content-pipeline/sources/geometry-en.txt",
+    "k12-english-daily": "content-pipeline/sources/english-agreement-en.txt"
   },
   "references": {
     "k12-fractions": {

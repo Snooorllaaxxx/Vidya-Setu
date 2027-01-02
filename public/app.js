@@ -1791,18 +1791,19 @@ import {
     const nextAct = nextCourseActionFor(prof, activeCourse);
 
     return `
-      <div class="grade-banner-teal">
+      <div class="grade-banner-teal course-intro">
         <div class="space-between">
           <div>
-            <span class="badge" style="background:rgba(255,255,255,0.2); color:#fff; border-color:transparent;">Rural Merit Courses · ${esc(acc.loginId)}</span>
-            <h2 class="mt-1" style="margin-bottom:0.25rem;">Structured Courses &amp; Higher-Education Project Track</h2>
-            <p class="small">Complete every lesson card &amp; adaptive quiz in a course so your performance is <strong>Tracked Properly</strong>. Top 3 performers are submitted to the Government for project &amp; higher-study grants.</p>
+            <span class="badge" style="background:rgba(255,255,255,0.2); color:#fff; border-color:transparent;">Course workspace · ${esc(acc.loginId)}</span>
+            <h2 class="mt-1">My courses</h2>
+            <p>Choose a course, work through its lessons and track your progress.</p>
           </div>
           <button class="btn btn-light btn-sm" id="btn-student-view-sanctions">View Top-3 Leaderboard →</button>
         </div>
       </div>
 
-      <div class="grid-3 mb-2">
+      <div class="section-label"><h2>Course pathways</h2><p>Select a pathway to view its lessons.</p></div>
+      <div class="grid-3 course-grid">
         ${COURSES.map(c => {
           const prog = courseProgress(prof, c);
           const isSelected = c.id === activeCourse.id;
@@ -1831,25 +1832,8 @@ import {
         }).join('')}
       </div>
 
-      ${myNom ? `
-        <div class="card mb-2" style="background:var(--grad-primary-soft); border-color:var(--primary);">
-          <div class="space-between">
-            <div>
-              <span class="badge badge-solid">${esc(STATUS_LABELS[myNom.status] || myNom.status)}</span>
-              <h3 class="mt-1" style="margin-bottom:0.2rem;">Government Nomination Ref: ${esc(myNom.id)} (Rank #${myNom.rank})</h3>
-              <p class="small" style="margin-bottom:0;">
-                Project: <strong>${esc(myNom.project?.title)}</strong> ·
-                ${myNom.sanctionedAmount ? `Sanctioned Grant: <strong>₹${Number(myNom.sanctionedAmount).toLocaleString('en-IN')}</strong> (Order ${esc(myNom.sanctionOrderNo)})` : `Requested Support: ₹${Number(myNom.project?.amount || 0).toLocaleString('en-IN')}`}
-              </p>
-              ${myNom.remarks ? `<p class="small muted mt-1" style="margin-bottom:0;">Note: ${esc(myNom.remarks)}</p>` : ''}
-            </div>
-            <button class="btn btn-primary btn-sm" data-preview-letter="${myNom.id}">View Official Letter</button>
-          </div>
-        </div>
-      ` : ''}
-
-      <div class="grid-2">
-        <section class="card-static">
+      <div class="course-detail-stack">
+        <section class="card-static course-syllabus">
           <div class="space-between mb-1">
             <div>
               <span class="badge badge-primary">${activeCourse.code} · Active Syllabus</span>
@@ -1861,7 +1845,7 @@ import {
           </div>
           <p class="small muted">${esc(activeCourse.description)}</p>
 
-          <div style="display:grid; gap:0.7rem;" class="mt-2">
+          <div class="course-module-list">
             ${activeCourse.topicIds.map((tid, idx) => {
               const tp = getTopic(tid);
               const cardDone = prof.completedCards.includes(tid);
@@ -1869,7 +1853,7 @@ import {
               const quizzed = st && (st.right + st.wrong) > 0;
               const accPct = topicAccuracyFor(prof, tid);
               return `
-                <div class="card-muted space-between">
+                <div class="course-module space-between">
                   <div>
                     <div class="flex-row mb-1">
                       <span class="badge">Module ${idx + 1}</span>
@@ -1894,11 +1878,12 @@ import {
           </div>
         </section>
 
-        <section class="card-static">
+        <section class="card-static project-plan">
           <span class="badge badge-accent">Higher-Education Project Sanction Plan</span>
           <h3 class="mt-1">My Project &amp; Higher-Study Proposal</h3>
           <p class="small muted">Attached automatically when you qualify among the Top 3 performers of <strong>${loc(activeCourse.title)}</strong> for government sanction review.</p>
 
+          <div class="project-fields">
           <div class="mt-1">
             <label for="proj-title">Student Project Title</label>
             <input type="text" id="proj-title" value="${esc(proj.title)}" placeholder="e.g. Solar Drip Model & Higher Secondary Science Plan">
@@ -1910,6 +1895,7 @@ import {
           <div class="mt-1">
             <label for="proj-summary">How This Supports Your Village &amp; Higher Education</label>
             <textarea id="proj-summary" rows="3" placeholder="Describe your village project prototype and which higher secondary / diploma / college course you aim to pursue...">${esc(proj.summary)}</textarea>
+          </div>
           </div>
           <div class="mt-2">
             ${renderSwitch({
@@ -1923,6 +1909,23 @@ import {
             <span class="small muted">Pathway: ${esc(activeCourse.pathway)}</span>
           </div>
         </section>
+      ${myNom ? `
+        <div class="card mb-2" style="background:var(--grad-primary-soft); border-color:var(--primary);">
+          <div class="space-between">
+            <div>
+              <span class="badge badge-solid">${esc(STATUS_LABELS[myNom.status] || myNom.status)}</span>
+              <h3 class="mt-1" style="margin-bottom:0.2rem;">Government Nomination Ref: ${esc(myNom.id)} (Rank #${myNom.rank})</h3>
+              <p class="small" style="margin-bottom:0;">
+                Project: <strong>${esc(myNom.project?.title)}</strong> ·
+                ${myNom.sanctionedAmount ? `Sanctioned Grant: <strong>₹${Number(myNom.sanctionedAmount).toLocaleString('en-IN')}</strong> (Order ${esc(myNom.sanctionOrderNo)})` : `Requested Support: ₹${Number(myNom.project?.amount || 0).toLocaleString('en-IN')}`}
+              </p>
+              ${myNom.remarks ? `<p class="small muted mt-1" style="margin-bottom:0;">Note: ${esc(myNom.remarks)}</p>` : ''}
+            </div>
+            <button class="btn btn-primary btn-sm" data-preview-letter="${myNom.id}">View Official Letter</button>
+          </div>
+        </div>
+      ` : ''}
+
       </div>
     `;
   }

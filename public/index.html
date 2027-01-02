@@ -7,6 +7,7 @@
 <meta name="description" content="VidyaSetu empowers rural K-12 learners with offline-first courses, per-login auto-resume, top-3 merit nominations for government higher-education sanctions, and community teaching hubs at nearby government hospitals and societies.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B5D46'/%3E%3Cpath d='M4 23h24M6 23v-8a10 10 0 0 1 20 0v8M11 23v-6M16 23v-8M21 23v-6' stroke='%23fff' stroke-width='2.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/saas-theme.css">
 </head>
 <body>
 
@@ -23,8 +24,12 @@
         <span class="brand-tag" data-i18n="brandTag">Rural K–12 Courses &amp; Hubs</span>
       </span>
     </button>
+    <button class="mobile-menu-toggle" id="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav header-controls">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+      <span>Menu</span>
+    </button>
 
-    <nav class="nav-main" aria-label="Primary navigation">
+    <nav class="nav-main" id="primary-nav" aria-label="Primary navigation">
       <button class="nav-btn" data-view="landing" id="nav-landing" data-i18n="navMission">Mission</button>
       <button class="nav-btn" data-view="student" id="nav-student" data-i18n="navStudent">Student App</button>
       <button class="nav-btn" data-view="sanctions" id="nav-sanctions" data-i18n="navSanctions">Gov Sanctions</button>
@@ -32,7 +37,7 @@
       <button class="nav-btn" data-view="educator" id="nav-educator" data-i18n="navEducator">Educator Desk</button>
     </nav>
 
-    <div class="header-controls">
+    <div class="header-controls" id="header-controls">
       <button class="login-pill-btn" id="btn-open-login" title="Switch Login ID &amp; Auto-Resume Task">
         <span class="login-dot" aria-hidden="true"></span>
         <span id="active-login-label">VS-STU-101</span>
@@ -53,7 +58,7 @@
 </header>
 
 <div class="demo-notice" role="note">
-  Demonstration workspace · Nominations, teacher orders and Login IDs are local examples. No government submissions or teacher dispatches are sent.
+  Demo workspace · Government nominations and teaching orders are local examples.
 </div>
 
 <div class="subnav-bar" id="student-subnav" hidden>

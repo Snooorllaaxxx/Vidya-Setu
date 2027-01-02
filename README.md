@@ -43,6 +43,16 @@ For another Supabase project, apply the migrations in filename order using the S
 
 ## Learning packs and educator tools
 
+### Interface design
+
+The responsive interface adapts the visual direction of the
+[Modern, Clean SaaS Company Figma Community site](https://www.figma.com/site/PLBHgau1mXj3wfTJdBxPQX/Modern--Clean-SaaS-Company--Community-).
+The education-specific layouts use a sky-to-cream introduction, editorial
+headings, bordered workspace cards and yellow accents. Styles live in
+`public/saas-theme.css` and landing content in `public/landing-design.js`.
+The public reference was viewed in Figma’s site editor. The implementation
+is an adaptation to Vidya Setu’s workflows.
+
 ### Newton’s laws demonstration
 
 Open Student App → Learn and select **Newton’s Laws of Motion (Grade 9)**.

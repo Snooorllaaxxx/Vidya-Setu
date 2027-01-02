@@ -4,6 +4,7 @@ import { recommendTopics } from './learning-design.js';
 import { recordAttempt } from './reporting.js';
 import { mountEducatorTools } from './educator-tools.js';
 import { mountMotionLab } from './motion-diagrams.js';
+import { renderMission, dashboardCopy } from './landing-design.js';
 import {
   courseProgress,
   rankCourse,
@@ -1628,59 +1629,7 @@ import {
 
   /* ---------------- VIEW 1: MISSION LANDING ---------------- */
   function renderLanding() {
-    const acc = currentAccount();
-    const saved = state.sessionsByLogin[acc.loginId];
-    const resumeText = describeSession(saved, topicTitleEn, courseTitleEn);
-    const sanctionedCount = state.nominations.filter(n => n.status === 'sanctioned' || n.status === 'disbursed').length;
-    const activeHubs = state.hubRequests.filter(h => h.status !== 'cancelled').length;
-
-    return `
-      <section class="hero">
-        <div>
-          <h1>${t('heroTitle')}</h1>
-          <p class="muted" style="font-size:1.03rem;">${t('heroSub')}</p>
-          <div class="flex-row mt-2">
-            <button class="btn btn-primary" id="cta-student">${t('heroCtaStudent')}</button>
-            <button class="btn btn-accent" id="cta-sanctions">${t('heroCtaSanctions')}</button>
-            <button class="btn" id="cta-hubs">${t('heroCtaHubs')}</button>
-          </div>
-          <div class="flex-row mt-2">
-            <span class="badge badge-primary">Active Login: ${esc(acc.loginId)} (${esc(acc.name)})</span>
-            ${resumeText ? `<span class="badge badge-accent">Saved Task: ${esc(resumeText)}</span>` : ''}
-          </div>
-        </div>
-        <div class="stat-row">
-          <div class="stat-box"><div class="stat-val">${COURSES.length} Courses</div><div class="stat-lbl">${TOPICS.length} Offline K–12 Modules</div></div>
-          <div class="stat-box"><div class="stat-val">Top 3</div><div class="stat-lbl">Gov Higher-Ed Sanctions (${sanctionedCount} Approved)</div></div>
-          <div class="stat-box"><div class="stat-val">${HUB_VENUES.length} Hubs</div><div class="stat-lbl">Govt Hospitals &amp; Societies (${activeHubs} Orders)</div></div>
-          <div class="stat-box"><div class="stat-val">1-Tap</div><div class="stat-lbl">Login ID Task Auto-Resume</div></div>
-        </div>
-      </section>
-
-      <section>
-        <h2>Three Connected Pillars for Rural Student Advancement</h2>
-        <div class="grid-3 mt-2">
-          <article class="card">
-            <span class="badge badge-primary mb-1">01 · Courses &amp; Gov Sanctions</span>
-            <h3>Top-3 Merit Grants for Higher Study</h3>
-            <p class="muted small">Children complete structured rural courses and propose a community project. Once performance is tracked properly, the Top 3 performers are reported to the Government for project &amp; higher-education sanctions.</p>
-            <button class="btn btn-sm btn-primary mt-1" id="card-goto-sanctions">Open Sanctions Desk →</button>
-          </article>
-          <article class="card">
-            <span class="badge badge-accent mb-1">02 · Community Teaching Hubs</span>
-            <h3>Lectures at Govt Hospitals &amp; Societies</h3>
-            <p class="muted small">Send teaching orders or requests to rural teachers to conduct live classes at a nearby Government Hospital or Government Society hall, and invite matched rural students with RSVP tracking.</p>
-            <button class="btn btn-sm btn-accent mt-1" id="card-goto-hubs">Dispatch Teacher Order →</button>
-          </article>
-          <article class="card">
-            <span class="badge mb-1">03 · Per-Login Continuity</span>
-            <h3>Instant Lesson &amp; Course Resume</h3>
-            <p class="muted small">Every Login ID remembers its exact initiated lesson card, mid-quiz question, or active course project—even after closing the browser or sharing a single family phone.</p>
-            <button class="btn btn-sm mt-1" id="card-goto-login">Switch / Test Login ID →</button>
-          </article>
-        </div>
-      </section>
-    `;
+    return renderMission(state.lang, { hasNewton: TOPICS.some(t => t.id === 'k12-newtons-laws') });
   }
 
   /* ---------------- VIEW 2: STUDENT APP ---------------- */
@@ -1716,12 +1665,15 @@ import {
 
   function renderStudentHome() {
     const prof = currentProfile();
+    const [workspace, heading, subtitle] = dashboardCopy(state.lang);
     const active = getTopic(state.activeTopicId);
     const dueList = dueTopicsFor(prof);
     const recommended = recommendTopics(prof, TOPICS.map(tp => tp.id)).slice(0, 3);
     const list = state.subjectFilter === 'all' ? TOPICS : TOPICS.filter(tp => tp.subjectKey === state.subjectFilter);
 
     return `
+      <div class="workspace-heading"><span class="eyebrow"><span class="eyebrow-dot"></span> ${workspace}</span>
+        <h1>${heading}</h1><p>${subtitle}</p></div>
       ${renderResumeSpotlight()}
 
       ${showAddChildForm ? `
@@ -2944,6 +2896,7 @@ import {
     renderBanner();
 
     const root = document.getElementById('app-root');
+    root.dataset.view = state.view;
     if (state.view === 'landing') root.innerHTML = renderLanding();
     else if (state.view === 'sanctions') root.innerHTML = renderSanctionsView();
     else if (state.view === 'hubs') root.innerHTML = renderHubsView();
@@ -2998,7 +2951,7 @@ import {
   function bindEvents() {
     // Landing CTAs
     const ctaS = document.getElementById('cta-student');
-    if (ctaS) ctaS.onclick = () => signInWithLoginId(state.activeLoginId, { announce: true });
+    if (ctaS) ctaS.onclick = () => { state.view = 'student'; state.tab = 'home'; saveState(); render(); };
     const ctaSan = document.getElementById('cta-sanctions');
     if (ctaSan) ctaSan.onclick = () => { state.view = 'sanctions'; saveState(); render(); };
     const ctaHub = document.getElementById('cta-hubs');
@@ -3009,6 +2962,14 @@ import {
     if (gHub) gHub.onclick = () => { state.view = 'hubs'; saveState(); render(); };
     const gLog = document.getElementById('card-goto-login');
     if (gLog) gLog.onclick = openLoginModal;
+    const landingStudent = document.getElementById('landing-student');
+    if (landingStudent) landingStudent.onclick = () => { state.view = 'student'; state.tab = 'home'; saveState(); render(); };
+    const landingPacks = document.getElementById('landing-packs');
+    if (landingPacks) landingPacks.onclick = () => { state.view = 'student'; state.tab = 'packs'; saveState(); render(); };
+    const landingEducator = document.getElementById('landing-educator');
+    if (landingEducator) landingEducator.onclick = () => { state.view = 'educator'; saveState(); render(); };
+    const landingLearn = document.getElementById('landing-learn');
+    if (landingLearn) landingLearn.onclick = () => { state.view = 'student'; state.tab = 'learn'; saveState(); render(); };
 
     // Spotlight resume
     const spotBtn = document.getElementById('btn-spotlight-resume');
@@ -3452,9 +3413,24 @@ import {
   }
 
   // Static header bindings
-  document.getElementById('btn-brand').onclick = () => { stopAudio(); state.view = 'landing'; saveState(); render(); };
+  const mobileMenu = document.getElementById('mobile-menu-toggle');
+  const header = document.querySelector('.site-header');
+  function closeMobileMenu() {
+    header.classList.remove('menu-open');
+    mobileMenu.setAttribute('aria-expanded', 'false');
+  }
+  mobileMenu.onclick = () => {
+    const open = header.classList.toggle('menu-open');
+    mobileMenu.setAttribute('aria-expanded', String(open));
+  };
+  header.addEventListener('keydown', e => { if (e.key === 'Escape') closeMobileMenu(); });
+  document.getElementById('btn-brand').onclick = () => { closeMobileMenu(); stopAudio(); state.view = 'landing'; saveState(); render(); };
   document.querySelectorAll('.nav-btn').forEach(b => {
-    b.onclick = () => { stopAudio(); state.view = b.dataset.view; saveState(); render(); };
+    b.onclick = () => {
+      closeMobileMenu(); stopAudio();
+      if (b.dataset.view === 'student' && state.view !== 'student') state.tab = 'home';
+      state.view = b.dataset.view; saveState(); render();
+    };
   });
   document.querySelectorAll('.tab-btn').forEach(b => {
     b.onclick = () => { stopAudio(); state.tab = b.dataset.tab; saveState(); render(); };
@@ -3483,7 +3459,14 @@ import {
 
   // Boot: Check URL ?login=ID or auto-resume active Login ID's previously initiated lesson / course task!
   const urlLogin = new URLSearchParams(window.location.search).get('login');
-  signInWithLoginId(urlLogin || state.activeLoginId || 'VS-STU-101', { announce: true });
+  let firstVisit = false;
+  try { firstVisit = !localStorage.getItem(STORAGE_KEY); } catch {}
+  signInWithLoginId(urlLogin || state.activeLoginId || 'VS-STU-101', { announce: !firstVisit });
+  if (firstVisit && !urlLogin) {
+    state.view = 'landing';
+    saveState();
+    render();
+  }
 
   void loadCatalog();
   void loadProgramDirectory();

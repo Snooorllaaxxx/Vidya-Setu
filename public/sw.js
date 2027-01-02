@@ -1,5 +1,5 @@
-const CACHE = 'vidya-setu-shell-v7';
-const SHELL = ['/', '/index.html', '/app.js', '/learning.js', '/programs.js', '/styles.css', '/pack-library.js', '/pack-format.js', '/learning-design.js', '/reporting.js', '/educator-tools.js', '/motion-diagrams.js', '/packs/index.json'];
+const CACHE = 'vidya-setu-shell-v8';
+const SHELL = ['/', '/index.html', '/app.js', '/learning.js', '/programs.js', '/styles.css', '/saas-theme.css', '/landing-design.js', '/pack-library.js', '/pack-format.js', '/learning-design.js', '/reporting.js', '/educator-tools.js', '/motion-diagrams.js', '/packs/index.json'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SHELL)).then(() => self.skipWaiting()));
 });
